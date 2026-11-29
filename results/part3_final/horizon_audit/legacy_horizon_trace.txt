@@ -1,0 +1,7 @@
+105 Registered 56/59 inliers, 0.74 px RMS on frames 104 → 105.
+141 Registered 238/243 inliers, 0.62 px RMS on frames 140 → 141.
+FAIL 110 {'index': 236, 'neighbor': 237, 'quality': {'inliers': 28, 'matches': 32, 'rms_px': 0.6371446337837062, 'inlier_ratio': 0.875, 'coverage': 0.5896175146213964, 'frame': 237, 'source_frame': 236, 'weak_links': 0}}
+points [[18.0, 115.0], [491.0, 115.0], [490.0, 888.0], [20.0, 888.0]] H [[0.2564822001316297, 0.46560932193063687, -364.20280587591503], [0.19494012644946349, 0.2112487197121204, 333.5666387370312], [0.0008263557702345215, 0.00011267943933549569, -0.029139067172834703]] w [-0.0013065277850313126, 0.38955975153589734, 0.475834602372001, 0.0874473903617759] cond 788878.2195163089
+253 Registration failed Frames 236 → 237. Points reach or cross the plane's projective horizon. Last reliable frame: 236. Confirm a new region on an overlapping registered floor frame.
+256 Registration failed Frames 236 → 237. Points reach or cross the plane's projective horizon. Last reliable frame: 236. Confirm a new region on an overlapping registered floor frame.
+454 Registration failed Frames 236 → 237. Points reach or cross the plane's projective horizon. Last reliable frame: 236. Confirm a new region on an overlapping registered floor frame.

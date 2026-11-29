@@ -1,0 +1,73 @@
+Discovered 10 matching stereo pairs.
+Canvas (1536, 2048); oriented image sizes {'left': (1152, 2048), 'right': (1536, 2048)}; scales {'left': 1.0, 'right': 1.0}; offsets {'left': (192.0, 0), 'right': (0.0, 0)}.
+Checkerboard corner labels 1 and 54 in the contact sheet show detector order.
+Metadata lists timestamp, EXIF orientation, raw size, and oriented size.
+Existing pair_mapping.csv names original files for 01–07 only. Current JPEGs and geometric checks are used for all ten.
+01 left_01.jpg / right_01.jpg: metadata L/R [('missing DateTimeOriginal', None, (1152, 2048), (1152, 2048)), ('missing DateTimeOriginal', None, (1536, 2048), (1536, 2048))]; detected [True, True]
+  Raw cell contrast L/R +217.3/+212.2; grid handedness +1/+1; right 180-degree correction False.
+02 left_02.jpg / right_02.jpg: metadata L/R [('missing DateTimeOriginal', None, (1152, 2048), (1152, 2048)), ('missing DateTimeOriginal', None, (1536, 2048), (1536, 2048))]; detected [True, True]
+  Raw cell contrast L/R +209.7/+191.6; grid handedness +1/+1; right 180-degree correction False.
+03 left_03.jpg / right_03.jpg: metadata L/R [('missing DateTimeOriginal', None, (1152, 2048), (1152, 2048)), ('missing DateTimeOriginal', None, (1536, 2048), (1536, 2048))]; detected [True, True]
+  Raw cell contrast L/R +166.2/+200.0; grid handedness +1/+1; right 180-degree correction False.
+04 left_04.jpg / right_04.jpg: metadata L/R [('missing DateTimeOriginal', None, (1152, 2048), (1152, 2048)), ('missing DateTimeOriginal', None, (1536, 2048), (1536, 2048))]; detected [True, True]
+  Raw cell contrast L/R +182.3/+151.4; grid handedness +1/+1; right 180-degree correction False.
+05 left_05.jpg / right_05.jpg: metadata L/R [('missing DateTimeOriginal', None, (1152, 2048), (1152, 2048)), ('missing DateTimeOriginal', None, (1536, 2048), (1536, 2048))]; detected [True, True]
+  Raw cell contrast L/R +172.7/+155.6; grid handedness +1/+1; right 180-degree correction False.
+06 left_06.jpg / right_06.jpg: metadata L/R [('missing DateTimeOriginal', None, (1152, 2048), (1152, 2048)), ('missing DateTimeOriginal', None, (1536, 2048), (1536, 2048))]; detected [True, True]
+  Raw cell contrast L/R +193.4/+200.7; grid handedness +1/+1; right 180-degree correction False.
+07 left_07.jpg / right_07.jpg: metadata L/R [('missing DateTimeOriginal', None, (1152, 2048), (1152, 2048)), ('missing DateTimeOriginal', None, (1536, 2048), (1536, 2048))]; detected [True, True]
+  Raw cell contrast L/R +214.2/+207.9; grid handedness +1/+1; right 180-degree correction False.
+08 left_08.jpg / right_08.jpg: metadata L/R [('missing DateTimeOriginal', None, (1152, 2048), (1152, 2048)), ('missing DateTimeOriginal', None, (1536, 2048), (1536, 2048))]; detected [True, True]
+  Raw cell contrast L/R +212.5/+189.7; grid handedness +1/+1; right 180-degree correction False.
+09 left_09.jpg / right_09.jpg: metadata L/R [('missing DateTimeOriginal', None, (1152, 2048), (1152, 2048)), ('missing DateTimeOriginal', None, (1536, 2048), (1536, 2048))]; detected [True, True]
+  Raw cell contrast L/R +136.3/-171.4; grid handedness +1/+1; right 180-degree correction True.
+10 left_10.jpg / right_10.jpg: metadata L/R [('missing DateTimeOriginal', None, (1152, 2048), (1152, 2048)), ('missing DateTimeOriginal', None, (1536, 2048), (1536, 2048))]; detected [True, True]
+  Raw cell contrast L/R +180.4/+204.9; grid handedness +1/+1; right 180-degree correction False.
+Consensus limits: 3.0 degrees and 35 mm between every two retained transforms. Retained (3, 4, 5, 6).
+Pair | Baseline mm | Rotation vector in degrees | Translation xyz in mm | PnP RMS L/R px | Median disagreement degrees/mm | Consensus
+01 |  247.66 | [ 0.97 -7.08 -0.95] | [-246.82   -1.37  -20.28] | 0.178/0.128 | 5.28/15.78 | False
+02 |  251.38 | [ 1.44 -8.4  -0.95] | [-250.15   -8.27  -23.4 ] | 0.138/0.095 | 6.57/13.33 | False
+03 |  261.71 | [ 1.51 -1.85 -0.4 ] | [-260.82  -19.51   -9.13] | 0.146/0.162 | 4.69/15.33 | True
+04 |  251.46 | [ 2.66 -1.52 -0.34] | [-250.64  -11.34  -16.77] | 0.142/0.187 | 4.01/9.73 | True
+05 |  246.05 | [ 2.61 -2.57 -0.31] | [-245.3   -14.46  -12.62] | 0.164/0.169 | 4.77/12.00 | True
+06 |  257.48 | [ 3.21 -2.97 -0.25] | [-256.72  -12.55  -15.18] | 0.207/0.116 | 4.73/11.36 | True
+07 |  253.80 | [ 1.43  1.9  -0.05] | [-253.52   -6.06  -10.19] | 0.198/0.103 | 4.63/12.44 | False
+08 |  246.51 | [2.38 4.3  0.1 ] | [-245.93  -15.39   -7.03] | 0.161/0.134 | 6.88/13.82 | False
+09 |  248.25 | [3.45 2.39 0.12] | [-247.82  -12.62   -7.46] | 0.147/0.212 | 5.04/11.79 | False
+10 |  253.64 | [ 1.33 -7.15 -0.61] | [-251.96  -19.7   -21.57] | 0.135/0.144 | 5.31/15.28 | False
+Cross-pair check, alternatives must improve both median pose disagreement scores.
+Left 01 / right 01: 5.28 deg / 15.78 mm; manual alternatives none.
+Left 02 / right 02: 6.57 deg / 13.33 mm; manual alternatives none.
+Left 03 / right 03: 4.69 deg / 15.33 mm; manual alternatives none.
+Left 04 / right 04: 4.01 deg / 9.73 mm; manual alternatives none.
+Left 05 / right 05: 4.77 deg / 12.00 mm; manual alternatives none.
+Left 06 / right 06: 4.73 deg / 11.36 mm; manual alternatives none.
+Left 07 / right 07: 4.63 deg / 12.44 mm; manual alternatives none.
+Left 08 / right 08: 6.88 deg / 13.82 mm; manual alternatives none.
+Left 09 / right 09: 5.04 deg / 11.79 mm; manual alternatives none.
+Left 10 / right 10: 5.31 deg / 15.28 mm; manual alternatives none.
+Camera 1 all: mono RMS 0.1633 px; fx/fy 1638.17/1637.98; cx/cy 778.93/1011.36; distortion [ 0.16813 -0.41231 -0.00196  0.00245 -1.03421].
+Camera 1 subset: mono RMS 0.1541 px; fx/fy 1612.96/1613.07; cx/cy 782.00/1004.49; distortion [ 0.22277 -1.03141 -0.00136  0.00179  1.22239].
+Camera 2 all: mono RMS 0.1493 px; fx/fy 1549.47/1549.93; cx/cy 788.15/1017.03; distortion [ 2.01250e-01 -1.12289e+00 -4.00000e-04  2.92000e-03  2.21453e+00].
+Camera 2 subset: mono RMS 0.1420 px; fx/fy 1543.86/1553.20; cx/cy 793.84/1002.36; distortion [ 1.9452e-01 -8.8551e-01  3.3000e-04  5.4700e-03  1.1995e+00].
+Pose-derived seed baseline 254.42 mm. Measured baseline 203.2 mm used only for comparison.
+Screening limits: stereo RMS <= 2 px, every retained rectification RMS <= 2 px, baseline difference <= 20 mm.
+all_default: retained (1, 2, 3, 4, 5, 6, 7, 8, 9, 10); stereo 21.9140 px; baseline 854.65 mm; epipolar 25.9547 px; rectification 27.7112 px; worst retained rectification 46.6690 px; screening pass False.
+  Per-pair epipolar / rectification px: 01 38.27/41.16, 02 10.82/11.66, 03 10.06/10.72, 04 24.29/26.23, 05 23.70/25.44, 06 29.66/31.74, 07 44.13/46.67, 08 10.60/11.22, 09 30.55/32.46, 10 5.42/5.84
+all_seeded: retained (1, 2, 3, 4, 5, 6, 7, 8, 9, 10); stereo 36.1795 px; baseline 281.64 mm; epipolar 41.6840 px; rectification 42.7589 px; worst retained rectification 68.1665 px; screening pass False.
+  Per-pair epipolar / rectification px: 01 61.05/62.64, 02 56.54/57.89, 03 9.20/9.47, 04 29.15/29.93, 05 19.83/19.85, 06 21.51/21.71, 07 10.03/10.07, 08 50.75/53.24, 09 66.98/68.17, 10 38.73/39.68
+subset_default_refit: retained (3, 4, 5, 6); stereo 7.2845 px; baseline 282.46 mm; epipolar 10.7258 px; rectification 10.7084 px; worst retained rectification 15.4068 px; screening pass False.
+  Excluded-pair epipolar / rectification RMS: 59.2159 / 59.0685 px.
+  Per-pair epipolar / rectification px: 01 85.44/85.20, 02 78.63/78.39, 03 15.42/15.41, 04 9.88/9.85, 05 5.95/5.94, 06 9.46/9.43, 07 8.39/8.38, 08 45.39/45.44, 09 47.64/47.54, 10 56.18/56.00
+subset_fixed_intrinsics: retained (3, 4, 5, 6); stereo 7.3381 px; baseline 284.75 mm; epipolar 10.6377 px; rectification 10.6365 px; worst retained rectification 15.1064 px; screening pass False.
+  Excluded-pair epipolar / rectification RMS: 60.5707 / 60.4612 px.
+  Per-pair epipolar / rectification px: 01 86.77/86.57, 02 80.70/80.45, 03 15.08/15.11, 04 9.64/9.62, 05 6.14/6.16, 06 9.73/9.69, 07 5.62/5.64, 08 48.02/48.32, 09 48.18/48.11, 10 57.56/57.33
+subset_refit_intrinsics: retained (3, 4, 5, 6); stereo 7.2845 px; baseline 282.45 mm; epipolar 10.7258 px; rectification 10.7084 px; worst retained rectification 15.4068 px; screening pass False.
+  Excluded-pair epipolar / rectification RMS: 59.2159 / 59.0686 px.
+  Per-pair epipolar / rectification px: 01 85.44/85.20, 02 78.63/78.39, 03 15.42/15.41, 04 9.88/9.85, 05 5.95/5.94, 06 9.46/9.43, 07 8.39/8.38, 08 45.39/45.44, 09 47.64/47.54, 10 56.18/56.00
+subset_fix_k3: retained (3, 4, 5, 6); stereo 7.2838 px; baseline 282.65 mm; epipolar 10.7312 px; rectification 10.7144 px; worst retained rectification 15.4312 px; screening pass False.
+  Excluded-pair epipolar / rectification RMS: 59.1419 / 58.9821 px.
+  Per-pair epipolar / rectification px: 01 85.32/85.07, 02 78.55/78.27, 03 15.44/15.43, 04 9.88/9.85, 05 5.94/5.94, 06 9.45/9.42, 07 8.38/8.38, 08 45.21/45.30, 09 47.62/47.50, 10 56.18/55.96
+Visual review: the numbered pairings show matching scene configurations and broadly corresponding board views. Background text and scene layout give no indication of mirroring. Pair 09's opposite endpoints and cell polarity confirm a detector-order reversal. The existing all-pair fit already handled this reversal, as confirmed by reproduction of its metrics.
+Interpretation: the inferred relative yaw varies systematically across views, despite tight individual fits. This supports a change in effective relative viewpoint, such as rig or phone motion between exposures, or varying camera processing. Limited image coverage and changing distortion coefficients also limit confidence in intrinsics. The JPEG metadata cannot isolate the cause.
+Experimental outputs only. No calibration parameter archive saved.

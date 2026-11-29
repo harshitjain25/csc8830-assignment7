@@ -1,0 +1,49 @@
+{
+  "pair": 7,
+  "description": "visible top edge of the monitor's active display, from upper left to upper right (inside the bezel)",
+  "method": "Matching screen-to-bezel intersections manually identified in both full-resolution JPEGs, then refined locally with OpenCV cornerSubPix using a 4-pixel half-window. The Pixel points include the 192-pixel canvas offset.",
+  "left_canvas_xy": [
+    [
+      440.58684,
+      752.5932
+    ],
+    [
+      1284.2124,
+      741.32587
+    ]
+  ],
+  "right_canvas_xy": [
+    [
+      188.41127,
+      723.05664
+    ],
+    [
+      971.18475,
+      708.4658
+    ]
+  ],
+  "result": {
+    "depth_z_mm": [
+      1224.4208780349886,
+      1109.5761538876818
+    ],
+    "mean_depth_mm": 1166.9985159613352,
+    "edge_length_mm": 598.9563719729233,
+    "vertical_mismatch_px": [
+      0.258753527566455,
+      0.10118795035634776
+    ],
+    "endpoints_xyz_mm": [
+      [
+        -164.51266453775597,
+        -199.81270350566984,
+        1224.4208780349886
+      ],
+      [
+        423.25574304551805,
+        -209.17880779283968,
+        1109.5761538876818
+      ]
+    ]
+  }
+}

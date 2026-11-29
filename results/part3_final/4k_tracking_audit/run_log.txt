@@ -1,0 +1,24 @@
+Native (3840, 2160) Paper [[1391. 1822.]
+ [1444. 2959.]
+ [ 659. 2985.]
+ [ 585. 1933.]]
+native_floor {'status': 'accepted', 'detected': 250, 'consistent': 192, 'inliers': 159, 'matches': 192, 'rms_px': 1.2433753702785482, 'working_width': 2160, 'working_height': 3840, 'inlier_ratio': 0.828125, 'coverage': 0.9735036163187814}
+reduced_floor {'status': 'accepted', 'detected': 237, 'consistent': 230, 'inliers': 214, 'matches': 230, 'rms_px': 1.2584587817998505, 'working_width': 720, 'working_height': 1280, 'inlier_ratio': 0.9304347826086956, 'coverage': 1.1408612913034664}
+native_left_strip {'status': 'Plane tracking failed the RANSAC inlier check.', 'detected': 250, 'consistent': 178, 'inliers': 114}
+reduced_left_strip {'status': 'accepted', 'detected': 250, 'consistent': 235, 'inliers': 185, 'matches': 235, 'rms_px': 1.3855462180168903, 'working_width': 720, 'working_height': 1280, 'inlier_ratio': 0.7872340425531915, 'coverage': 0.8895029821073559}
+native_top_shadow {'status': 'Plane tracking failed the RANSAC inlier check.', 'detected': 250, 'consistent': 156, 'inliers': 91}
+reduced_top_shadow {'status': 'Plane tracking failed the RANSAC inlier check.', 'detected': 250, 'consistent': 232, 'inliers': 126}
+native_wide {'status': 'accepted', 'detected': 250, 'consistent': 191, 'inliers': 158, 'matches': 191, 'rms_px': 1.2844898788254697, 'working_width': 2160, 'working_height': 3840, 'inlier_ratio': 0.8272251308900523, 'coverage': 0.8500251351222345}
+reduced_wide {'status': 'accepted', 'detected': 250, 'consistent': 245, 'inliers': 210, 'matches': 245, 'rms_px': 1.3207721036584623, 'working_width': 720, 'working_height': 1280, 'inlier_ratio': 0.8571428571428571, 'coverage': 0.9149656888404477}
+31 36 {'status': 'Overlapping floorboards failed the keyframe RANSAC check.'}
+31 45 {'status': 'Overlapping floorboards failed the keyframe RANSAC check.'}
+35 36 {'method': 'direct keyframe', 'inliers': 157, 'matches': 182, 'rms_px': 1.2194139821871468, 'independent_inliers': 65, 'independent_matches': 78}
+35 37 {'method': 'direct keyframe', 'inliers': 74, 'matches': 104, 'rms_px': 1.3629445052625802, 'independent_inliers': 35, 'independent_matches': 45}
+35 39 {'status': 'Overlapping floorboards failed the keyframe RANSAC check.'}
+36 39 {'status': 'Overlapping floorboards failed the keyframe RANSAC check.'}
+37 39 {'status': 'Overlapping floorboards failed the keyframe RANSAC check.'}
+37 41 {'status': 'Overlapping floorboards failed the keyframe RANSAC check.'}
+35 Registered 243/248 inliers, 1.05 px RMS on frames 34 → 35.
+36 Registered 205/223 inliers, 1.32 px RMS on frames 35 → 36.
+40 Registration uncertain Frames 37 → 38: three low-support links. Last reliable frame: 37.
+45 Registration uncertain Frames 37 → 38: three low-support links. Last reliable frame: 37.

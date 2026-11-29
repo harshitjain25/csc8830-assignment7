@@ -1,0 +1,83 @@
+Checkerboard 9 x 6 internal corners, 33.7 mm squares.
+Discovered 10 matching stereo pairs.
+Left oriented size 1152 x 2048, aspect ratio 0.562500, scale 1.00000000, horizontal padding 192.00 px per side.
+Right oriented size 1536 x 2048, aspect ratio 0.750000, scale 1.00000000, horizontal padding 0.00 px per side.
+Common calibration canvas 1536 x 2048 pixels.
+Pair 01 | left found | right found | accepted
+Pair 02 | left found | right found | accepted
+Pair 03 | left found | right found | accepted
+Pair 04 | left found | right found | accepted
+Pair 05 | left found | right found | accepted
+Pair 06 | left found | right found | accepted
+Pair 07 | left found | right found | accepted
+Pair 08 | left found | right found | accepted
+Pair 09 | left found | right found | accepted
+Pair 10 | left found | right found | accepted
+Valid stereo pairs: 10 of 10.
+Left reprojection RMS: 0.1633 px
+Right reprojection RMS: 0.1493 px
+Stereo reprojection RMS: 21.9140 px
+Estimated baseline: 755.95 mm | measured reference: 203.2 mm | absolute difference: 552.75 mm
+WARNING: Baseline difference exceeds 20 mm. Check pair matching, board scale, pose diversity, and rig stability.
+K1 =
+[[1.63817203e+03 0.00000000e+00 7.78933428e+02]
+ [0.00000000e+00 1.63797652e+03 1.01136018e+03]
+ [0.00000000e+00 0.00000000e+00 1.00000000e+00]]
+D1 =
+[[ 0.16813266 -0.41231242 -0.00195768  0.00244724 -1.03418303]]
+K2 =
+[[1.54947346e+03 0.00000000e+00 7.88146585e+02]
+ [0.00000000e+00 1.54993027e+03 1.01703073e+03]
+ [0.00000000e+00 0.00000000e+00 1.00000000e+00]]
+D2 =
+[[ 2.01244820e-01 -1.12287304e+00 -4.00109981e-04  2.91541772e-03
+   2.21441915e+00]]
+R =
+[[ 0.87344433  0.03086812  0.48594461]
+ [ 0.03108232  0.99241863 -0.11890814]
+ [-0.48593095  0.11896393  0.86586298]]
+T (mm) =
+[[-737.89884329]
+ [  67.69324698]
+ [ 149.62756039]]
+E =
+[[ -37.54501576 -140.44012435   76.40501149]
+ [-227.87654441   92.40206629  711.62999404]
+ [ -82.06189065 -734.3941244    54.84701238]]
+F =
+[[ 3.26121788e-07  1.22003015e-06 -2.57511565e-03]
+ [ 1.97878737e-06 -8.02477788e-07 -1.08528432e-02]
+ [-1.16505121e-03  9.73994658e-03  1.00000000e+00]]
+R1 =
+[[ 0.94598185 -0.08228388  0.31360437]
+ [ 0.09809173  0.99456393 -0.03493708]
+ [-0.30902484  0.06381184  0.9489108 ]]
+R2 =
+[[ 0.97611689 -0.08954686 -0.19793226]
+ [ 0.0994005   0.994227    0.0404007 ]
+ [ 0.19317185 -0.05911037  0.97938277]]
+P1 =
+[[1.59395340e+03 0.00000000e+00 6.39689541e+02 0.00000000e+00]
+ [0.00000000e+00 1.59395340e+03 1.02031921e+03 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 1.00000000e+00 0.00000000e+00]]
+P2 =
+[[ 1.59395340e+03  0.00000000e+00  6.39689541e+02 -1.20495443e+06]
+ [ 0.00000000e+00  1.59395340e+03  1.02031921e+03  0.00000000e+00]
+ [ 0.00000000e+00  0.00000000e+00  1.00000000e+00  0.00000000e+00]]
+Q =
+[[ 1.00000000e+00  0.00000000e+00  0.00000000e+00 -6.39689541e+02]
+ [ 0.00000000e+00  1.00000000e+00  0.00000000e+00 -1.02031921e+03]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.59395340e+03]
+ [ 0.00000000e+00  0.00000000e+00  1.32283293e-03 -0.00000000e+00]]
+Rectified pair 01: horizontal epipolar lines, RMS across lines 41.1572 px.
+Rectified pair 02: horizontal epipolar lines, RMS across lines 11.6569 px.
+Rectified pair 03: horizontal epipolar lines, RMS across lines 10.7188 px.
+Rectified pair 04: horizontal epipolar lines, RMS across lines 26.2293 px.
+Rectified pair 05: horizontal epipolar lines, RMS across lines 25.4426 px.
+Rectified pair 06: horizontal epipolar lines, RMS across lines 31.7410 px.
+Rectified pair 07: horizontal epipolar lines, RMS across lines 46.6691 px.
+Rectified pair 08: horizontal epipolar lines, RMS across lines 11.2214 px.
+Rectified pair 09: horizontal epipolar lines, RMS across lines 32.4594 px.
+Rectified pair 10: horizontal epipolar lines, RMS across lines 5.8391 px.
+Rectification RMS across all accepted pairs: 27.7112 px (worst pair 07: 46.6691 px).
+Calibration rejected. Limits: stereo RMS 2.0 px, worst-pair rectification RMS 2.0 px, baseline difference 20 mm. Parameter archive was not updated.

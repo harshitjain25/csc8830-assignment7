@@ -1,0 +1,11 @@
+pair_id,left_pixel_original,right_iphone_original,left_output,right_output,left_corners_9x6,right_corners_9x6,notes
+1,PXL_20261120_001249312.jpg,IMG_5919.jpg,calibration_new/left/left_01.jpg,calibration_new/right/right_01.jpg,True,True,Matched by image sequence and scene/board pose; timing not verified
+2,PXL_20261120_001259787.jpg,IMG_5920.jpg,calibration_new/left/left_02.jpg,calibration_new/right/right_02.jpg,True,True,Matched by image sequence and scene/board pose; timing not verified
+3,PXL_20261120_001309505.jpg,IMG_5921.jpg,calibration_new/left/left_03.jpg,calibration_new/right/right_03.jpg,True,True,Matched by image sequence and scene/board pose; timing not verified
+4,PXL_20261120_001318597.jpg,IMG_5922.jpg,calibration_new/left/left_04.jpg,calibration_new/right/right_04.jpg,True,True,Matched by image sequence and scene/board pose; timing not verified
+5,PXL_20261120_001325948.jpg,IMG_5923.jpg,calibration_new/left/left_05.jpg,calibration_new/right/right_05.jpg,True,True,Matched by image sequence and scene/board pose; timing not verified
+6,PXL_20261120_001335823.jpg,IMG_5924.jpg,calibration_new/left/left_06.jpg,calibration_new/right/right_06.jpg,True,True,Matched by image sequence and scene/board pose; timing not verified
+7,PXL_20261120_001343221.jpg,IMG_5925.jpg,calibration_new/left/left_07.jpg,calibration_new/right/right_07.jpg,True,True,Matched by image sequence and scene/board pose; timing not verified
+8,PXL_20261120_001354056.jpg,IMG_5926.jpg,calibration_new/left/left_08.jpg,calibration_new/right/right_08.jpg,True,True,Matched by image sequence and scene/board pose; timing not verified
+9,PXL_20261120_001404421.jpg,IMG_5927.jpg,calibration_new/left/left_09.jpg,calibration_new/right/right_09.jpg,True,True,Matched by image sequence and scene/board pose; timing not verified
+10,PXL_20261120_001427444.MP.jpg,IMG_5928.jpg,calibration_new/left/left_10.jpg,calibration_new/right/right_10.jpg,True,True,Matched by image sequence and scene/board pose; timing not verified

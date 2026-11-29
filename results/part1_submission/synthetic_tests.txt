@@ -1,0 +1,9 @@
+test_extrinsics (test_part1_geometry.StereoGeometryTests) ... ok
+test_reference_and_invalid_depth (test_part1_geometry.StereoGeometryTests) ... ok
+test_tilted_circle_and_unseen_angles (test_part1_geometry.StereoGeometryTests) ... ok
+test_tilted_rectangle_depth_and_edges (test_part1_geometry.StereoGeometryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.014s
+
+OK

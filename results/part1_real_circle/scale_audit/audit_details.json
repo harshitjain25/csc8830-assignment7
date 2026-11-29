@@ -1,0 +1,315 @@
+{
+  "pairs": [
+    {
+      "pair": 1,
+      "orientation_exif": [
+        null,
+        null
+      ],
+      "relative_rotation": [
+        [
+          0.9987665163114431,
+          -0.0028487203891871104,
+          -0.04957147049713293
+        ],
+        [
+          0.0019188107850862805,
+          0.9998214897947545,
+          -0.01879645471276076
+        ],
+        [
+          0.04961616732754481,
+          0.018678151320247333,
+          0.9985936924510306
+        ]
+      ],
+      "translation_mm": [
+        -222.95199595397924,
+        -0.8776039444869923,
+        -13.53266922752141
+      ],
+      "center_xyz_mm": [
+        331.7472107721232,
+        124.24436637094777,
+        1240.156236292411
+      ],
+      "outline_scan": [
+        {
+          "valid_scans": 51,
+          "median_line_offset_percent": 0.0,
+          "median_outer_offset_percent": 1.5
+        },
+        {
+          "valid_scans": 50,
+          "median_line_offset_percent": 0.18750000000000017,
+          "median_outer_offset_percent": 1.2499999999999998
+        }
+      ],
+      "variants": {
+        "fixed_k3": {
+          "board_rms_px": 0.4241521656513214,
+          "board_rectification_rms_px": 0.18283208443283813,
+          "baseline_mm": 205.87901921359702,
+          "diameter_mm": 137.490977448243,
+          "marker_reprojection_rms_px": 0.32407127258655405
+        },
+        "fixed_k3_no_tangential": {
+          "board_rms_px": 0.428287535905838,
+          "board_rectification_rms_px": 0.19331969128562176,
+          "baseline_mm": 205.72041537770727,
+          "diameter_mm": 137.5510764843149,
+          "marker_reprojection_rms_px": 0.4223456480295877
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "orientation_exif": [
+        null,
+        null
+      ],
+      "relative_rotation": [
+        [
+          0.9980891009828837,
+          0.004248047817435265,
+          -0.061644955908166536
+        ],
+        [
+          -0.005145287782471888,
+          0.999883025378066,
+          -0.014403526458522347
+        ],
+        [
+          0.061576558143619536,
+          0.01469318381245488,
+          0.9979942073161747
+        ]
+      ],
+      "translation_mm": [
+        -232.1269936575762,
+        -11.36237900182374,
+        -12.040154681671766
+      ],
+      "center_xyz_mm": [
+        296.63564405077284,
+        156.69149424387976,
+        1294.2131138178822
+      ],
+      "outline_scan": [
+        {
+          "valid_scans": 50,
+          "median_line_offset_percent": 0.0,
+          "median_outer_offset_percent": 1.5
+        },
+        {
+          "valid_scans": 50,
+          "median_line_offset_percent": 0.1250000000000001,
+          "median_outer_offset_percent": 1.2499999999999998
+        }
+      ],
+      "variants": {
+        "fixed_k3": {
+          "board_rms_px": 0.4899570047855377,
+          "board_rectification_rms_px": 0.1970975229621962,
+          "baseline_mm": 220.61066404314283,
+          "diameter_mm": 136.41449845617936,
+          "marker_reprojection_rms_px": 0.5906818073372282
+        },
+        "fixed_k3_no_tangential": {
+          "board_rms_px": 0.4924275875091553,
+          "board_rectification_rms_px": 0.20994440308143497,
+          "baseline_mm": 219.9875700436405,
+          "diameter_mm": 136.5200260783566,
+          "marker_reprojection_rms_px": 0.7284180883206528
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "orientation_exif": [
+        null,
+        null
+      ],
+      "relative_rotation": [
+        [
+          0.995877137617777,
+          -0.005872030381478169,
+          0.09052207481836884
+        ],
+        [
+          0.010278990620626257,
+          0.9987802342736133,
+          -0.04829478208013386
+        ],
+        [
+          -0.0901280706663824,
+          0.04902614489785565,
+          0.9947227593628336
+        ]
+      ],
+      "translation_mm": [
+        -221.2959731158204,
+        -20.834146687843173,
+        8.001340058820347
+      ],
+      "center_xyz_mm": [
+        307.3466262145047,
+        117.02947097190969,
+        1159.9778753674632
+      ],
+      "outline_scan": [
+        {
+          "valid_scans": 50,
+          "median_line_offset_percent": 0.2500000000000002,
+          "median_outer_offset_percent": 1.7500000000000002
+        },
+        {
+          "valid_scans": 50,
+          "median_line_offset_percent": 0.2500000000000002,
+          "median_outer_offset_percent": 1.2499999999999998
+        }
+      ],
+      "variants": {
+        "fixed_k3": {
+          "board_rms_px": 0.435323566198349,
+          "board_rectification_rms_px": 0.2504893386927198,
+          "baseline_mm": 220.1386908350558,
+          "diameter_mm": 138.68787120936452,
+          "marker_reprojection_rms_px": 0.23976132931848215
+        },
+        "fixed_k3_no_tangential": {
+          "board_rms_px": 0.41893211007118225,
+          "board_rectification_rms_px": 0.2926126918509252,
+          "baseline_mm": 218.9153266445832,
+          "diameter_mm": 139.5284497093714,
+          "marker_reprojection_rms_px": 0.34839721205810464
+        }
+      }
+    },
+    {
+      "pair": 4,
+      "orientation_exif": [
+        null,
+        null
+      ],
+      "relative_rotation": [
+        [
+          0.9988010908305901,
+          0.0015988644639599416,
+          0.04892672672527017
+        ],
+        [
+          0.001383378006498996,
+          0.9981454305753422,
+          -0.06085873550161836
+        ],
+        [
+          -0.0489332935833519,
+          0.06085345556326838,
+          0.9969465330322864
+        ]
+      ],
+      "translation_mm": [
+        -227.78146618447843,
+        -20.326494629923687,
+        -7.815997505895439
+      ],
+      "center_xyz_mm": [
+        397.56466687662646,
+        119.44029105655017,
+        1227.141108024655
+      ],
+      "outline_scan": [
+        {
+          "valid_scans": 48,
+          "median_line_offset_percent": 0.0,
+          "median_outer_offset_percent": 1.3749999999999998
+        },
+        {
+          "valid_scans": 51,
+          "median_line_offset_percent": 0.0,
+          "median_outer_offset_percent": 1.2499999999999998
+        }
+      ],
+      "variants": {
+        "fixed_k3": {
+          "board_rms_px": 0.1614854484796524,
+          "board_rectification_rms_px": 0.12188991346443495,
+          "baseline_mm": 227.7576313216743,
+          "diameter_mm": 137.3630631951705,
+          "marker_reprojection_rms_px": 0.5238546446293645
+        },
+        "fixed_k3_no_tangential": {
+          "board_rms_px": 0.1656941920518875,
+          "board_rectification_rms_px": 0.1244452410530847,
+          "baseline_mm": 225.92008959041718,
+          "diameter_mm": 137.48468710210025,
+          "marker_reprojection_rms_px": 0.6372831366551487
+        }
+      }
+    },
+    {
+      "pair": 5,
+      "orientation_exif": [
+        null,
+        null
+      ],
+      "relative_rotation": [
+        [
+          0.9898613181365761,
+          -0.018914254829289955,
+          0.14077223384308668
+        ],
+        [
+          0.023016743036453954,
+          0.9993548068581325,
+          -0.027571716477916938
+        ],
+        [
+          -0.1401599100917015,
+          0.030532293949152745,
+          0.9896580109458463
+        ]
+      ],
+      "translation_mm": [
+        -233.1534796118836,
+        -3.9194711113916156,
+        4.9676608061295155
+      ],
+      "center_xyz_mm": [
+        379.84343462722796,
+        62.585509641457,
+        1114.6931019621034
+      ],
+      "outline_scan": [
+        {
+          "valid_scans": 54,
+          "median_line_offset_percent": 0.1250000000000001,
+          "median_outer_offset_percent": 1.3749999999999998
+        },
+        {
+          "valid_scans": 52,
+          "median_line_offset_percent": 0.1250000000000001,
+          "median_outer_offset_percent": 1.1249999999999996
+        }
+      ],
+      "variants": {
+        "fixed_k3": {
+          "board_rms_px": 0.1943395733833313,
+          "board_rectification_rms_px": 0.13428022141730325,
+          "baseline_mm": 233.81997640030073,
+          "diameter_mm": 136.49275051824415,
+          "marker_reprojection_rms_px": 0.1506365417234283
+        },
+        "fixed_k3_no_tangential": {
+          "board_rms_px": 0.19615527987480164,
+          "board_rectification_rms_px": 0.13902237604509063,
+          "baseline_mm": 231.9164840239474,
+          "diameter_mm": 136.8657047705233,
+          "marker_reprojection_rms_px": 0.14326804159093523
+        }
+      }
+    }
+  ],
+  "original_views": 10
+}

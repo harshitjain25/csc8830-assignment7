@@ -1,0 +1,58 @@
+Stereo pair diagnosis
+Input: seven numbered Pixel/iPhone pairs and saved intrinsics and stereo calibration.
+PnP fits the 38.1 mm planar checkerboard separately in each frame.
+Relative transform maps Pixel coordinates into iPhone coordinates.
+Saved stereo fit: 20.1420 px RMS, 701.27 mm baseline.
+Measured lens-to-lens reference: 203.2 mm. Saved estimate minus reference: +498.07 mm.
+Common canvas: 1536 x 2048 px.
+left: oriented 1152 x 2048, ratio 0.56250, scale 1.000000, offset [192.0, 0.0], fx/fy 1638.94/1638.71 px, distortion [0.16913, -0.41595, -0.00201, 0.0024, -1.02868].
+right: oriented 1536 x 2048, ratio 0.75000, scale 1.000000, offset [0.0, 0.0], fx/fy 1568.71/1568.40 px, distortion [0.21415, -1.19927, -0.00133, 0.00274, 2.39801].
+
+Capture metadata
+DateTimeOriginal is used when available. Time differences require comparable clocks.
+File modification times and filename sequence are not capture-time evidence.
+01: left missing DateTimeOriginal, right missing DateTimeOriginal, EXIF orientation None/None.
+02: left missing DateTimeOriginal, right missing DateTimeOriginal, EXIF orientation None/None.
+03: left missing DateTimeOriginal, right missing DateTimeOriginal, EXIF orientation None/None.
+04: left missing DateTimeOriginal, right missing DateTimeOriginal, EXIF orientation None/None.
+05: left missing DateTimeOriginal, right missing DateTimeOriginal, EXIF orientation None/None.
+06: left missing DateTimeOriginal, right missing DateTimeOriginal, EXIF orientation None/None.
+07: left missing DateTimeOriginal, right missing DateTimeOriginal, EXIF orientation None/None.
+
+Numbered-pair geometry
+Epipolar RMS uses symmetric point-to-line distances on undistorted pixels. Rectified RMS measures the coordinate perpendicular to the epipolar lines.
+01: rotation vector (0.80, -6.72, -0.97) deg, T (-249.07, -5.94, -6.83) mm, baseline 249.23 mm, PnP RMS 0.173/0.115 px, epipolar 35.17 px, rectified 36.64 px, rotation vs saved 27.11 deg, right corner order reversed False.
+02: rotation vector (1.44, -8.14, -0.98) deg, T (-250.56, -9.19, -9.91) mm, baseline 250.93 mm, PnP RMS 0.141/0.096 px, epipolar 12.79 px, rectified 13.33 px, rotation vs saved 28.43 deg, right corner order reversed False.
+03: rotation vector (1.64, -1.69, -0.42) deg, T (-259.04, -17.89, 3.84) mm, baseline 259.68 mm, PnP RMS 0.148/0.131 px, epipolar 5.30 px, rectified 5.52 px, rotation vs saved 21.99 deg, right corner order reversed False.
+04: rotation vector (2.71, -1.21, -0.34) deg, T (-251.76, -11.50, -3.44) mm, baseline 252.05 mm, PnP RMS 0.143/0.178 px, epipolar 31.06 px, rectified 32.59 px, rotation vs saved 21.40 deg, right corner order reversed False.
+05: rotation vector (2.65, -2.26, -0.34) deg, T (-246.36, -14.70, -0.18) mm, baseline 246.80 mm, PnP RMS 0.165/0.161 px, epipolar 25.59 px, rectified 26.69 px, rotation vs saved 22.45 deg, right corner order reversed False.
+06: rotation vector (3.29, -2.70, -0.26) deg, T (-257.27, -12.00, -1.57) mm, baseline 257.55 mm, PnP RMS 0.203/0.145 px, epipolar 28.63 px, rectified 29.78 px, rotation vs saved 22.84 deg, right corner order reversed False.
+07: rotation vector (1.35, 2.15, -0.05) deg, T (-253.60, -8.77, 4.19) mm, baseline 253.79 mm, PnP RMS 0.199/0.105 px, epipolar 36.38 px, rectified 37.52 px, rotation vs saved 18.24 deg, right corner order reversed False.
+Epipolar RMS, worst first: 07 (36.38 px), 01 (35.17 px), 04 (31.06 px), 06 (28.63 px), 05 (25.59 px), 02 (12.79 px), 03 (5.30 px)
+Rectified RMS, worst first: 07 (37.52 px), 01 (36.64 px), 04 (32.59 px), 06 (29.78 px), 05 (26.69 px), 02 (13.33 px), 03 (5.52 px)
+Per-pair baseline range: 246.80–259.68 mm. Signed difference from measured reference: +43.60 to +56.48 mm.
+Pair-to-pair rotation (deg): median 4.78, max 10.33.
+Pair-to-pair translation (mm): median 11.06, max 18.88.
+
+View diversity
+left: combined corner envelope spans 52% of native width and 34% of height.
+left: board-origin depth 1042–1242 mm, maximum change in board normal 43.2 deg.
+right: combined corner envelope spans 40% of native width and 33% of height.
+right: board-origin depth 1056–1259 mm, maximum change in board normal 43.6 deg.
+
+Cross-pair check for manual confirmation
+Scores below are median rotation and translation disagreements against the other numbered pairs, excluding both candidate indices from the reference. A lower score is a clue only. Nearby checkerboard poses can be ambiguous.
+Left 01, right 01 score 5.00 deg / 11.40 mm. Alternatives improving both metrics: none
+Left 02, right 02 score 6.25 deg / 11.50 mm. Alternatives improving both metrics: none
+Left 03, right 03 score 2.90 deg / 12.90 mm. Alternatives improving both metrics: none
+Left 04, right 04 score 2.62 deg / 7.06 mm. Alternatives improving both metrics: none
+Left 05, right 05 score 2.88 deg / 11.33 mm. Alternatives improving both metrics: none
+Left 06, right 06 score 3.36 deg / 9.63 mm. Alternatives improving both metrics: none
+Left 07, right 07 score 4.91 deg / 10.48 mm. Alternatives improving both metrics: none
+
+Interpretation
+Matching: Use the sheet to compare board tilt and background framing. Visual similarity and sequence numbers cannot establish that the rig stayed still. Any suggested alternate needs manual confirmation against the source captures.
+Rig stability: Variation in inferred relative rotation and translation can come from movement between exposures, changes to the mount, or biased intrinsics. A square-size error rescales the translations but cannot explain rotation scatter.
+Pose coverage: The corner envelope and depth range describe where the camera model was constrained. Low PnP error on these same views does not validate intrinsics at image edges or under changed focus, zoom, or phone processing.
+Preprocessing: PnP and epipolar checks use the saved common-canvas transforms. Equal heights and unit scales mean the resolution difference is handled by a constant horizontal offset. Check the original files for focus, lens selection, zoom, and processing metadata before attributing residual errors to the camera model.
+Scale: Verify the displayed square size and measure the lens-center separation. Compare those measurements with the per-pair translations and the saved fit.

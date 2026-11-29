@@ -1,0 +1,8 @@
+/venv/
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.streamlit/secrets.toml
+/videos/IMG_5941.MOV

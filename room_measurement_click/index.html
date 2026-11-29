@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; }
+  #frame { display: block; position: relative; width: fit-content; max-width: 100%; margin: auto; }
+  img { display: block; max-width: 100%; max-height: 660px; width: auto; height: auto; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }
+  canvas:focus-visible { outline: 2px solid #72d9e2; outline-offset: -2px; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <img id="photo" alt="Selected video frame" draggable="false">
+  <canvas id="overlay" tabindex="0" aria-label="Video frame. Click to select a point."></canvas>
+</div>
+<script>
+const image = document.getElementById("photo");
+const overlay = document.getElementById("overlay");
+const context = overlay.getContext("2d");
+let args = null;
+let rendered = false;
+
+// Streamlit custom component v1 messaging protocol.
+function send(type, payload = {}) {
+  window.parent.postMessage({isStreamlitMessage:true, type, ...payload}, "*");
+}
+function draw() {
+  const rect = image.getBoundingClientRect();
+  if (!args || !rect.width || !rect.height) return;
+  const density = window.devicePixelRatio || 1;
+  overlay.width = Math.round(rect.width * density);
+  overlay.height = Math.round(rect.height * density);
+  context.setTransform(density, 0, 0, density, 0, 0);
+  const position = ([x, y]) => [(x + .5) * rect.width / args.width, (y + .5) * rect.height / args.height];
+  for (const group of args.groups) {
+    if (!group.points.length) continue;
+    const pixels = group.points.map(position);
+    context.strokeStyle = group.color;
+    context.lineWidth = 2;
+    context.beginPath();
+    context.moveTo(...pixels[0]);
+    if (group.connected !== false) {
+      for (const point of pixels.slice(1)) context.lineTo(...point);
+    }
+    if (group.closed) context.closePath();
+    context.stroke();
+    for (let i = 0; i < pixels.length; i++) {
+      const [x, y] = pixels[i];
+      context.beginPath();
+      context.arc(x, y, 8, 0, 2*Math.PI);
+      context.fillStyle = "#17232e";
+      context.fill();
+      context.stroke();
+      context.fillStyle = "#fff";
+      context.font = "bold 12px system-ui";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillText(group.labels[i], x, y);
+    }
+  }
+  send("streamlit:setFrameHeight", {height: Math.ceil(rect.height) + 2});
+}
+image.addEventListener("load", () => { rendered = true; draw(); });
+new ResizeObserver(draw).observe(image);
+window.addEventListener("message", event => {
+  if (event.source !== window.parent || event.data.type !== "streamlit:render") return;
+  args = event.data.args;
+  if (image.getAttribute("src") !== args.preview) {
+    rendered = false;
+    image.src = args.preview;
+  } else {
+    draw();
+  }
+});
+overlay.addEventListener("click", event => {
+  if (!args || !rendered || !args.enabled) return;
+  const rect = image.getBoundingClientRect();
+  const x = Math.max(0, Math.min(args.width - 1, Math.floor((event.clientX - rect.left) * args.width / rect.width)));
+  const y = Math.max(0, Math.min(args.height - 1, Math.floor((event.clientY - rect.top) * args.height / rect.height)));
+  const id = globalThis.crypto?.randomUUID?.() ?? (Date.now() + "-" + Math.random());
+  send("streamlit:setComponentValue", {dataType: "json", value:{x, y, id, token:args.token}});
+});
+send("streamlit:componentReady", {apiVersion:1});
+send("streamlit:setFrameHeight", {height: 120});
+</script>
+</body>
+</html>

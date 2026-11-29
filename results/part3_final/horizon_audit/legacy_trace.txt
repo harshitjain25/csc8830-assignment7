@@ -1,0 +1,6 @@
+105 Registered 56/59 inliers, 0.74 px RMS on frames 104 → 105.
+187 Registered 137/141 inliers, 0.52 px RMS on frames 186 → 187.
+252 Registered 36/37 inliers, 0.21 px RMS on frames 251 → 252.
+253 Registered 147/149 inliers, 0.74 px RMS on frames 252 → 253.
+256 Registered 122/123 inliers, 0.85 px RMS on frames 255 → 256.
+454 Registration failed Frames 352 → 353. Too few forward/backward-consistent tracks. Last reliable frame: 352. Confirm a new region on an overlapping registered floor frame.

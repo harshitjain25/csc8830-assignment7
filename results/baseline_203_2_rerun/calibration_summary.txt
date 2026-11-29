@@ -1,0 +1,69 @@
+Checkerboard 9 x 6 internal corners, 38.1 mm squares.
+Left oriented size 1152 x 2048, aspect ratio 0.562500, scale 1.00000000, horizontal padding 192.00 px per side.
+Right oriented size 1536 x 2048, aspect ratio 0.750000, scale 1.00000000, horizontal padding 0.00 px per side.
+Common calibration canvas 1536 x 2048 pixels.
+Pair 01 | left found | right found | accepted
+Pair 02 | left found | right found | accepted
+Pair 03 | left found | right found | accepted
+Pair 04 | left found | right found | accepted
+Pair 05 | left found | right found | accepted
+Pair 06 | left found | right found | accepted
+Pair 07 | left found | right found | accepted
+Valid stereo pairs: 7 of 7.
+WARNING: Seven pairs may be insufficient for reliable calibration. Use more varied checkerboard poses and wider image coverage to validate the rig.
+Left reprojection RMS: 0.2191 px
+Right reprojection RMS: 0.2413 px
+Stereo reprojection RMS: 32.6953 px
+Estimated baseline: 400.43 mm | measured reference: 203.2 mm | absolute difference: 197.23 mm
+WARNING: Baseline difference exceeds 20 mm. Check pair matching, board scale, pose diversity, and rig stability.
+K1 =
+[[1.62521701e+03 0.00000000e+00 7.75022678e+02]
+ [0.00000000e+00 1.63209263e+03 1.01704577e+03]
+ [0.00000000e+00 0.00000000e+00 1.00000000e+00]]
+D1 =
+[[ 1.11933530e-01 -4.92450898e-01  4.48619547e-04  3.16619218e-03
+   7.42535089e-01]]
+K2 =
+[[1.57052713e+03 0.00000000e+00 7.81124936e+02]
+ [0.00000000e+00 1.56777371e+03 1.02112825e+03]
+ [0.00000000e+00 0.00000000e+00 1.00000000e+00]]
+D2 =
+[[ 0.01873342 -0.04167638 -0.00038732 -0.00193836  0.10329377]]
+R =
+[[ 0.98504532  0.08677293 -0.1488495 ]
+ [-0.05346725  0.97521983  0.21468008]
+ [ 0.1637894  -0.20351103  0.96527524]]
+T (mm) =
+[[-281.31208065]
+ [-200.18596045]
+ [ 202.82163305]]
+E =
+[[ -21.94402312 -157.05562725 -236.7763151 ]
+ [ 245.86443756  -39.6506835   241.353689  ]
+ [ 212.23322742 -256.97039638  -90.18967817]]
+F =
+[[ 1.33682968e-07  9.52752035e-07  1.27168003e-03]
+ [-1.50043646e-06  2.40956767e-07 -1.47598809e-03]
+ [-6.02858232e-04  1.45797912e-03  1.00000000e+00]]
+R1 =
+[[ 0.58232225  0.65157286 -0.48616213]
+ [-0.585798    0.75095874  0.30479776]
+ [ 0.56368565  0.10730228  0.81899006]]
+R2 =
+[[ 0.70251768  0.49992228 -0.50650432]
+ [-0.55724368  0.82910487  0.04543784]
+ [ 0.44266059  0.25032544  0.86103936]]
+P1 =
+[[1.59993317e+03 0.00000000e+00 2.13154601e+03 0.00000000e+00]
+ [0.00000000e+00 1.59993317e+03 6.27464828e+02 0.00000000e+00]
+ [0.00000000e+00 0.00000000e+00 1.00000000e+00 0.00000000e+00]]
+P2 =
+[[ 1.59993317e+03  0.00000000e+00  2.13154601e+03 -6.40667902e+05]
+ [ 0.00000000e+00  1.59993317e+03  6.27464828e+02  0.00000000e+00]
+ [ 0.00000000e+00  0.00000000e+00  1.00000000e+00  0.00000000e+00]]
+Q =
+[[ 1.00000000e+00  0.00000000e+00  0.00000000e+00 -2.13154601e+03]
+ [ 0.00000000e+00  1.00000000e+00  0.00000000e+00 -6.27464828e+02]
+ [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.59993317e+03]
+ [ 0.00000000e+00  0.00000000e+00  2.49728941e-03 -0.00000000e+00]]
+Rectified pair 01: horizontal epipolar lines, RMS across lines 123.7960 px.

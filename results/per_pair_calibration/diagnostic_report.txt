@@ -1,0 +1,23 @@
+Photo-specific stereo calibration — experimental
+
+Global fit (previous run): 21.914 px stereo RMS, 854.65 mm baseline, 27.711 px rectification RMS. That fit required one rotation and translation for every pair. Independent board poses showed relative rotation changing across views. Allowing each pair its own transform better fits its image geometry.
+
+Common canvas (1536, 2048); camera offsets {'left': (192.0, 0), 'right': (0.0, 0)}. Checkerboard polarity supported reversing the right detector order in pairs [9].
+
+Shared intrinsics were refit on all 10 pairs independently for each camera. Monocular RMS left/right: 0.1633/0.1493 px.
+
+Full-board vertical rectification RMS 0.097–0.189 px; pooled two-view reprojection RMS 0.118–0.182 px. Mean triangulated checkerboard depth per pair 950.767–1182.057 mm in the rectified left frame.
+
+Held-out experiment: leave the test pair out of both intrinsics fits, then use 36 corners per camera for pose fitting and 18 different corners per camera for scoring.
+
+Training reprojection / vertical RMS ranges: 0.126–0.256 / 0.090–0.246 px. Held-out ranges: 0.131–0.298 / 0.119–0.259 px.
+
+Baselines 246.049–261.710 mm; median 251.42 mm, +48.22 mm versus the measured 203.2 mm. Board square size assumed 38.1 mm.
+
+If square size alone explained the median discrepancy, it would have to be 30.79 mm. That is a sensitivity calculation. The fits and reported lengths retain the assumed 38.1 mm scale.
+
+Changing square size uniformly scales translations, triangulated depths, and lengths while leaving ideal image reprojection and epipolar geometry unchanged. The baseline discrepancy could also reflect pose or intrinsics bias.
+
+Held-out corners test spatial generalization on the same plane. Object points supply a separate correspondence check, but metric accuracy requires an independently measured distance or dimension. The pair-specific models do not establish centimeter-level accuracy or a calibration for future captures.
+
+Independent image-feature demonstration: pair 07, visible top edge of the monitor's active display, from upper left to upper right (inside the bezel). Mean Z 1167.00 mm, visible edge 598.96 mm, vertical residuals [0.259, 0.101] px. The display edge is close to the checkerboard plane. Physical ground truth for this edge and distance was unavailable.

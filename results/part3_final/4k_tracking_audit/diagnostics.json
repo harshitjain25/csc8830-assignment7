@@ -1,0 +1,220 @@
+{
+  "native_floor": {
+    "status": "accepted",
+    "detected": 250,
+    "consistent": 192,
+    "inliers": 159,
+    "matches": 192,
+    "rms_px": 1.2433753702785482,
+    "working_width": 2160,
+    "working_height": 3840,
+    "inlier_ratio": 0.828125,
+    "coverage": 0.9735036163187814
+  },
+  "reduced_floor": {
+    "status": "accepted",
+    "detected": 237,
+    "consistent": 230,
+    "inliers": 214,
+    "matches": 230,
+    "rms_px": 1.2584587817998505,
+    "working_width": 720,
+    "working_height": 1280,
+    "inlier_ratio": 0.9304347826086956,
+    "coverage": 1.1408612913034664
+  },
+  "native_left_strip": {
+    "status": "Plane tracking failed the RANSAC inlier check.",
+    "detected": 250,
+    "consistent": 178,
+    "inliers": 114
+  },
+  "reduced_left_strip": {
+    "status": "accepted",
+    "detected": 250,
+    "consistent": 235,
+    "inliers": 185,
+    "matches": 235,
+    "rms_px": 1.3855462180168903,
+    "working_width": 720,
+    "working_height": 1280,
+    "inlier_ratio": 0.7872340425531915,
+    "coverage": 0.8895029821073559
+  },
+  "native_top_shadow": {
+    "status": "Plane tracking failed the RANSAC inlier check.",
+    "detected": 250,
+    "consistent": 156,
+    "inliers": 91
+  },
+  "reduced_top_shadow": {
+    "status": "Plane tracking failed the RANSAC inlier check.",
+    "detected": 250,
+    "consistent": 232,
+    "inliers": 126
+  },
+  "native_wide": {
+    "status": "accepted",
+    "detected": 250,
+    "consistent": 191,
+    "inliers": 158,
+    "matches": 191,
+    "rms_px": 1.2844898788254697,
+    "working_width": 2160,
+    "working_height": 3840,
+    "inlier_ratio": 0.8272251308900523,
+    "coverage": 0.8500251351222345
+  },
+  "reduced_wide": {
+    "status": "accepted",
+    "detected": 250,
+    "consistent": 245,
+    "inliers": 210,
+    "matches": 245,
+    "rms_px": 1.3207721036584623,
+    "working_width": 720,
+    "working_height": 1280,
+    "inlier_ratio": 0.8571428571428571,
+    "coverage": 0.9149656888404477
+  },
+  "direct_31_36": {
+    "status": "Overlapping floorboards failed the keyframe RANSAC check."
+  },
+  "direct_31_45": {
+    "status": "Overlapping floorboards failed the keyframe RANSAC check."
+  },
+  "direct_35_36": {
+    "method": "direct keyframe",
+    "inliers": 157,
+    "matches": 182,
+    "rms_px": 1.2194139821871468,
+    "independent_inliers": 65,
+    "independent_matches": 78
+  },
+  "direct_35_37": {
+    "method": "direct keyframe",
+    "inliers": 74,
+    "matches": 104,
+    "rms_px": 1.3629445052625802,
+    "independent_inliers": 35,
+    "independent_matches": 45
+  },
+  "direct_35_39": {
+    "status": "Overlapping floorboards failed the keyframe RANSAC check."
+  },
+  "direct_36_39": {
+    "status": "Overlapping floorboards failed the keyframe RANSAC check."
+  },
+  "direct_37_39": {
+    "status": "Overlapping floorboards failed the keyframe RANSAC check."
+  },
+  "direct_37_41": {
+    "status": "Overlapping floorboards failed the keyframe RANSAC check."
+  },
+  "keyframe_31": "Direct keyframe 0 \u2192 31, 48/58 independent matches, 1.11 px RMS.",
+  "chain_35": {
+    "status": "Registered",
+    "detail": "243/248 inliers, 1.05 px RMS on frames 34 \u2192 35.",
+    "quality": {
+      "inliers": 243,
+      "matches": 248,
+      "rms_px": 1.0519004487315156,
+      "working_width": 720,
+      "working_height": 1280,
+      "inlier_ratio": 0.9798387096774194,
+      "coverage": 1.143006920221975,
+      "frame": 35,
+      "source_frame": 34,
+      "weak_links": 0,
+      "method": "adjacent",
+      "normalized_condition": 1.0200779081173756
+    }
+  },
+  "chain_36": {
+    "status": "Registered",
+    "detail": "205/223 inliers, 1.32 px RMS on frames 35 \u2192 36.",
+    "quality": {
+      "inliers": 205,
+      "matches": 223,
+      "rms_px": 1.315149878780258,
+      "working_width": 720,
+      "working_height": 1280,
+      "inlier_ratio": 0.9192825112107623,
+      "coverage": 1.079429350650009,
+      "frame": 36,
+      "source_frame": 35,
+      "weak_links": 1,
+      "method": "adjacent",
+      "normalized_condition": 1.0198642117630101
+    }
+  },
+  "chain_40": {
+    "status": "Registration uncertain",
+    "detail": "Frames 37 \u2192 38: three low-support links. Last reliable frame: 37.",
+    "quality": null
+  },
+  "chain_45": {
+    "status": "Registration uncertain",
+    "detail": "Frames 37 \u2192 38: three low-support links. Last reliable frame: 37.",
+    "quality": null
+  },
+  "decoded_dimensions": [
+    2160,
+    3840
+  ],
+  "reported_frame_count": 871,
+  "floor_polygon_native_px": [
+    [
+      100.0,
+      1060.0
+    ],
+    [
+      2010.0,
+      1060.0
+    ],
+    [
+      1990.0,
+      3390.0
+    ],
+    [
+      110.0,
+      3390.0
+    ]
+  ],
+  "wide_polygon_native_px": [
+    [
+      65.0,
+      170.0
+    ],
+    [
+      2075.0,
+      170.0
+    ],
+    [
+      2075.0,
+      3720.0
+    ],
+    [
+      65.0,
+      3720.0
+    ]
+  ],
+  "paper_polygon_frame0_native_px": [
+    [
+      648.0,
+      1744.0
+    ],
+    [
+      1447.0,
+      1786.0
+    ],
+    [
+      1401.0,
+      2846.0
+    ],
+    [
+      609.0,
+      2835.0
+    ]
+  ]
+}

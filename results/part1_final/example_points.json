@@ -1,0 +1,20 @@
+{
+  "Single edge": {
+    "pair": 7,
+    "description": "Top edge of the monitor's active display",
+    "correspondence_file": "../corrected_checkerboard/measurement_demo.json",
+    "physical_length_inches": 21
+  },
+  "Rectangle": {
+    "pair": 7,
+    "description": "Outer white page displayed on the monitor, ordered upper left, upper right, lower right, lower left",
+    "left_canvas_xy": [[537.67813,763.48688],[1173.79584,755.34125],[1167.92310,1217.45898],[537.44022,1200.47705]],
+    "right_canvas_xy": [[276.87418,732.43079],[868.40839,722.60339],[865.19464,1165.29919],[282.64307,1150.91687]]
+  },
+  "Polygon": {
+    "pair": 7,
+    "description": "Open path along the visible top and left active-display edges, ordered upper right, upper left, lower left",
+    "left_canvas_xy": [[1284.21240,741.32587],[440.58684,752.59320],[441.28667,1209.91113]],
+    "right_canvas_xy": [[971.18475,708.46580],[188.41127,723.05664],[195.49838,1159.29333]]
+  }
+}
