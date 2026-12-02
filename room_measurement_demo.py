@@ -10,12 +10,13 @@ from uuid import uuid4
 import cv2
 import numpy as np
 import streamlit as st
-import streamlit.components.v1 as components
 
 from floor_registration import FAILED, REGISTERED, UNCERTAIN, FloorRegistration
+from room_point_picker import point_picker
 
 from room_measurement import (
-    RESULTS, click_pixel, floor_dimensions, map_points, measure_plane, measure_registered_floor,
+    RESULTS, annotate_floor_view, click_pixel, floor_dimensions, height_from_marks, map_points,
+    measure_floor_views, measure_plane, measure_registered_floor,
     open_video, paper_calibration, parse_points, read_frame, volume_cm3,
 )
 
@@ -42,8 +43,6 @@ with st.expander("Recording and reference instructions"):
     st.caption("Distances depend on accurate references, flat surfaces, and lens distortion. "
                "Tracking transfers your selections between frames. It does not independently verify scale.")
 
-point_picker = components.declare_component(
-    "room_point_picker", path=str(Path(__file__).resolve().with_name("room_measurement_click")))
 upload = st.file_uploader("Room video", type=("mp4", "mov"))
 video_dir = Path(__file__).resolve().parent / "videos"
 local_videos = sorted((path for path in video_dir.iterdir()
@@ -163,7 +162,7 @@ def single_frame_panel(capture, count, source_id):
         index = st.slider("Frame", 0, count - 1, key=f"{key}_frame")
     else:
         index = 0
-    frame = read_frame(capture, index)
+    frame = cached_frame(capture, source_id, index)
     h, w = frame.shape[:2]
     st.caption(f"Frame {index} of {count - 1} · {w} × {h} original pixels")
     width, height = st.columns(2)
@@ -188,7 +187,8 @@ def single_frame_panel(capture, count, source_id):
         if did_reset:
             state[group].clear()
         else:
-            state[group].pop()
+            if state[group]:
+                state[group].pop()
         if group == "paper":
             state["paper_confirmed"] = None
         state.update(result=None, epoch=state["epoch"] + 1)
@@ -382,7 +382,8 @@ def visual_floor_panel(capture, count, source_id):
         if reset:
             state[group] = []
         else:
-            state[group].pop()
+            if state[group]:
+                state[group].pop()
         state["epoch"] += 1
         st.rerun()
 
@@ -483,6 +484,189 @@ def visual_floor_panel(capture, count, source_id):
     return None
 
 
+def cached_frame(capture, source_id, index):
+    """Keep recently viewed frames so a click does not trigger another slow 4K seek."""
+    cache = st.session_state.setdefault("frame_cache", {})
+    if (source_id, index) not in cache:
+        while len(cache) >= 6:
+            cache.pop(next(iter(cache)))
+        cache[source_id, index] = read_frame(capture, index)
+    return cache[source_id, index]
+
+
+def views_floor_panel(capture, count, source_id):
+    """Floor footprint from one or more frames that each show the measured reference."""
+    key = f"{source_id}_views_floor"
+    state = st.session_state.setdefault(key, dict(views={}, epoch=0, last_event=None))
+    st.subheader("Measure from views that show the floor reference")
+    st.write("Scrub to a frame that shows the whole floor reference and at least one room corner. "
+             "Click the four reference corners, then the room corners visible in that frame. "
+             "Repeat on other frames until all four room corners are covered. "
+             "No tracking is used, so the frames do not have to be close together.")
+    st.caption("Click the reference corners in the same physical order in every frame: start at the "
+               "marked corner 1 and go around the same way. Number the room corners 1 → 4 around the "
+               "perimeter, starting with a long wall. A corner clicked in two frames is averaged and "
+               "its disagreement is reported.")
+    sides = st.columns(2)
+    width_cm = sides[0].number_input("Reference side R1 → R2 (cm)", min_value=0.1, value=21.59,
+                                     key=f"{key}_width")
+    height_cm = sides[1].number_input("Reference side R2 → R3 (cm)", min_value=0.1, value=27.94,
+                                      key=f"{key}_height")
+    if max(width_cm, height_cm) < 50:
+        st.warning("A reference this small makes room-sized distances unreliable: a simulated 3 × 4 m "
+                   "room with a letter sheet gave about 10% median error, against under 1% for a "
+                   "1 m taped square. Use the largest floor rectangle you can mark and measure.")
+    index = st.slider("Frame", 0, count - 1, key=f"{key}_frame") if count > 1 else 0
+    frame = cached_frame(capture, source_id, index)
+    h, w = frame.shape[:2]
+    view = state["views"].setdefault(index, dict(reference=[], corners={}))
+    targets = ("Reference corners", "Room corner 1", "Room corner 2", "Room corner 3", "Room corner 4")
+    target = st.radio("Click target", targets, horizontal=True, key=f"{key}_target")
+    corner = targets.index(target)
+
+    undo, clear, clear_all = st.columns(3)
+    changed = False
+    if undo.button("Undo reference corner" if corner == 0 else f"Remove room corner {corner}",
+                   key=f"{key}_undo",
+                   disabled=not (view["reference"] if corner == 0 else corner in view["corners"])):
+        # A fast second click can arrive after the list is already empty.
+        if corner == 0 and view["reference"]:
+            view["reference"].pop()
+        elif corner != 0:
+            view["corners"].pop(corner, None)
+        changed = True
+    if clear.button("Clear this frame", key=f"{key}_clear",
+                    disabled=not (view["reference"] or view["corners"])):
+        view.update(reference=[], corners={})
+        changed = True
+    if clear_all.button("Clear all frames", key=f"{key}_clear_all"):
+        state["views"] = {}
+        changed = True
+    if changed:
+        state["epoch"] += 1
+        st.rerun()
+
+    enabled = corner != 0 or len(view["reference"]) < 4
+    token = f"{key}_{index}_{corner}_{state['epoch']}"
+    groups = [dict(points=view["reference"], labels=[f"R{i+1}" for i in range(len(view["reference"]))],
+                   color="#ffe184", closed=len(view["reference"]) == 4),
+              dict(points=[view["corners"][n] for n in sorted(view["corners"])],
+                   labels=[f"C{n}" for n in sorted(view["corners"])], color="#58deed", connected=False)]
+    st.caption(f"Frame {index} of {count - 1} · {w} × {h} original pixels · "
+               "Yellow R: floor reference · Cyan C: room corners")
+    event = show_picker(frame, groups, enabled, token, f"{key}_picker")
+    xy = click_pixel(event, token, frame.shape)
+    if xy is not None and state["last_event"] != event["id"]:
+        state["last_event"] = event["id"]
+        if corner == 0:
+            if len(view["reference"]) < 4 and xy not in view["reference"]:
+                view["reference"].append(xy)
+        else:
+            view["corners"][corner] = xy
+        st.rerun()
+
+    state["views"] = {i: v for i, v in state["views"].items() if v["reference"] or v["corners"]}
+    if not state["views"]:
+        return None
+    st.table([{"Frame": i, "Reference corners": f"{len(v['reference'])}/4",
+               "Room corners": ", ".join(map(str, sorted(v["corners"]))) or "none"}
+              for i, v in sorted(state["views"].items())])
+    ready = {i: v for i, v in state["views"].items() if len(v["reference"]) == 4}
+    waiting = [i for i, v in state["views"].items() if v["corners"] and len(v["reference"]) != 4]
+    if waiting:
+        st.info("Finish the four reference corners on frame " + ", ".join(map(str, waiting)) + ".")
+    try:
+        record = measure_floor_views(ready, width_cm, height_cm)
+    except (ValueError, cv2.error) as exc:
+        st.info(str(exc))
+        return None
+    for col, (label, value) in zip(st.columns(3), (
+            ("Floor length", length(record["length_cm"])),
+            ("Floor width", length(record["width_cm"])),
+            ("Floor area", f"{record['area_cm2']/10000:.3f} m²"))):
+        col.metric(label, value)
+    if not record["rectangular"]:
+        st.warning("The four corners do not form a rectangle (angles "
+                   + ", ".join(f"{a:.0f}°" for a in record["corner_angles_deg"])
+                   + "). Recheck the clicks and the reference order. Volume is withheld.")
+    spread = record["cross_view_spread_cm"]
+    if spread:
+        st.caption("Agreement between frames: " + ", ".join(
+            f"corner {k} within {v:.1f} cm" for k, v in spread.items())
+            + ". This is an independent check, since each frame is calibrated separately.")
+    else:
+        st.caption("No corner was clicked in two frames, so there is no cross-frame check. "
+                   "Click one shared corner in a second frame to get one.")
+    # Only frames that contributed a room corner are part of the record.
+    measured = [view["frame"] for view in record["views"]]
+    shown = index if index in measured else min(measured, key=lambda i: abs(i - index))
+    annotation = annotate_floor_view(cached_frame(capture, source_id, shown), record, shown)
+    st.image(annotation, channels="BGR", width="stretch",
+             caption=f"Combined footprint drawn back into frame {shown}. "
+                     "The lines should follow the wall bases in every measured frame.")
+    return record, annotation
+
+
+def marked_height_panel(capture, count, source_id):
+    """Ceiling height from two marks of known height on one vertical edge."""
+    key = f"{source_id}_marked_height"
+    state = st.session_state.setdefault(key, dict(frame=None, points=[], epoch=0, last_event=None))
+    st.subheader("Height from a marked vertical edge")
+    st.write("Put two tape marks at measured heights on one vertical edge, such as a room corner "
+             "or a door frame that runs from floor to ceiling. In one frame that shows the whole "
+             "edge, click the floor point, the lower mark, the upper mark and the ceiling point.")
+    marks = st.columns(2)
+    lower = marks[0].number_input("Lower mark height above floor (cm)", min_value=1.0, value=100.0,
+                                  key=f"{key}_lower")
+    upper = marks[1].number_input("Upper mark height above floor (cm)", min_value=2.0, value=200.0,
+                                  key=f"{key}_upper")
+    index = st.slider("Frame", 0, count - 1, key=f"{key}_frame") if count > 1 else 0
+    if state["frame"] != index:
+        state.update(frame=index, points=[], epoch=state["epoch"] + 1)
+    frame = cached_frame(capture, source_id, index)
+    undo, reset = st.columns(2)
+    if undo.button("Undo", key=f"{key}_undo", disabled=not state["points"]):
+        if state["points"]:
+            state["points"].pop()
+        state["epoch"] += 1
+        st.rerun()
+    if reset.button("Reset", key=f"{key}_reset", disabled=not state["points"]):
+        state.update(points=[], epoch=state["epoch"] + 1)
+        st.rerun()
+    token = f"{key}_{index}_{state['epoch']}"
+    names = ("F", "1", "2", "C")
+    groups = [dict(points=state["points"], labels=list(names[:len(state["points"])]), color="#ff9d6c")]
+    st.caption(f"{len(state['points'])}/4 selected · F: floor · 1, 2: marks · C: ceiling")
+    event = show_picker(frame, groups, len(state["points"]) < 4, token, f"{key}_picker")
+    xy = click_pixel(event, token, frame.shape)
+    if xy is not None and state["last_event"] != event["id"]:
+        state["last_event"] = event["id"]
+        if len(state["points"]) < 4 and xy not in state["points"]:
+            state["points"].append(xy)
+            st.rerun()
+    if len(state["points"]) != 4:
+        return None
+    try:
+        record = height_from_marks(state["points"], (lower, upper))
+    except (ValueError, np.linalg.LinAlgError) as exc:
+        st.error(str(exc))
+        return None
+    record["frame"] = index
+    st.metric("Room height", length(record["height_cm"]))
+    st.caption(f"Clicks lie within {record['off_line_px']:.1f} px of one straight line. "
+               "The height follows from the cross-ratio of the four collinear points.")
+    annotation = frame.copy()
+    points = np.rint(state["points"]).astype(int)
+    scale = max(annotation.shape[:2]) / 1000
+    cv2.line(annotation, tuple(points[0]), tuple(points[3]), (108, 157, 255), max(2, round(3*scale)), cv2.LINE_AA)
+    for point, text in zip(points, ("0", f"{lower:g}", f"{upper:g}", f"{record['height_cm']:.1f} cm")):
+        cv2.circle(annotation, tuple(point), round(6*scale), (108, 157, 255), -1, cv2.LINE_AA)
+        for color, width in (((15, 15, 15), 5), ((255, 245, 230), 2)):
+            cv2.putText(annotation, text, tuple(point + (round(12*scale), 0)), cv2.FONT_HERSHEY_SIMPLEX,
+                        0.8*scale, color, max(1, round(width*scale)), cv2.LINE_AA)
+    return record, annotation
+
+
 if upload is not None:
     name = upload.name
     data = upload.getvalue()
@@ -496,16 +680,23 @@ try:
         st.caption(f"{name} · {count} indexed frames")
         floor_tab, wall_tab = st.tabs(("Floor plan", "Wall height"))
         with floor_tab:
-            entry = st.radio("Floor measurement", ("Single frame", "Advanced multi-frame tracking",
+            entry = st.radio("Floor measurement", ("Reference in view", "Single frame",
+                                                        "Advanced multi-frame tracking",
                                                         "Advanced numeric entry"), horizontal=True)
-            if entry == "Single frame":
+            if entry == "Reference in view":
+                floor = views_floor_panel(capture, count, source_id)
+            elif entry == "Single frame":
                 floor = single_frame_panel(capture, count, source_id)
             elif entry == "Advanced multi-frame tracking":
                 floor = visual_floor_panel(capture, count, source_id)
             else:
                 floor = plane_panel(capture, count, "floor", source_id)
         with wall_tab:
-            wall = plane_panel(capture, count, "wall", source_id)
+            if st.radio("Height measurement", ("Marked vertical edge", "Advanced numeric entry"),
+                        horizontal=True) == "Marked vertical edge":
+                wall = marked_height_panel(capture, count, source_id)
+            else:
+                wall = plane_panel(capture, count, "wall", source_id)
 except (ValueError, cv2.error, OSError) as exc:
     st.error(str(exc))
     st.stop()

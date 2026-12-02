@@ -241,15 +241,131 @@ so the original measurements are retained.
 
 ## Part 3 · Room measurement from video
 
-Launch the separate room application from the project root:
+Launch the web app from the project root. It opens on Part 3 and lists
+Part 1 in the sidebar:
 
 ```sh
-./venv/bin/python -m streamlit run room_measurement_demo.py
+./venv/bin/python -m streamlit run app.py
 ```
 
 Install the project dependencies with `./venv/bin/python -m pip install -r requirements.txt`
 if the environment is missing them. MP4 and MOV are accepted when OpenCV can
 decode the codec. H.264 in MP4 or MOV is a practical capture choice.
+
+Part 3 uses one phone and needs no stereo calibration. The two-phone rig
+from Part 1 is not involved.
+
+### Recommended workflow · Reference in view
+
+This mode needs no feature tracking, so it works on plain floors and across
+frames that are far apart.
+
+1. **Mark a large floor reference.** Tape a rectangle on the floor near the
+   middle of the room and measure both sides. Make it as large as practical,
+   ideally 1 m × 1 m. Put a distinct mark on one corner and call it R1.
+   A letter sheet is too small: in a simulated 3 × 4 m room with 1 px click
+   noise it gave about 10% median error, while a 1 m square gave under 1%.
+2. **Mark a vertical edge.** On one floor-to-ceiling edge, such as a room
+   corner, put tape marks at two measured heights, for example 100 cm and 200 cm.
+3. **Record one video** in good light with the main lens and no zoom. Stand in
+   one corner, hold the phone high, and pan slowly across the room so the
+   reference and the far corners are in frame together. Repeat from the
+   opposite corner so every floor corner appears with the reference at least
+   once. Finish with a steady view of the whole marked edge.
+4. **Floor plan → Reference in view.** Enter the reference sides. On a frame
+   that shows the reference, click R1 → R4 in the same physical order every
+   time, then choose **Room corner 1–4** and click the corners visible in that
+   frame. Number the room corners around the perimeter, starting along a long
+   wall. Repeat on other frames until all four are covered.
+5. **Wall height → Marked vertical edge.** Enter the two mark heights and click
+   the floor point, lower mark, upper mark and ceiling point on the edge.
+6. Select **Save measurement results**.
+
+Each frame gets its own image-to-floor homography from the reference, so
+every clicked corner lands in the same centimeter frame. A corner clicked in
+two frames is averaged and the app reports the disagreement, which checks the
+result independently because the frames are calibrated separately. The combined
+footprint is drawn back into each measured frame and should follow the wall
+bases. The height uses the cross-ratio of four collinear points: three known
+heights (0 and the two marks) fix the 1D projective map along the edge, and the
+ceiling click is read from it.
+
+### Measured result · balcony floor
+
+The balcony floor was measured from `IMG_6137.MOV` with **Floor plan →
+Reference in view**. The floor reference was a US Letter sheet, 21.59 cm from
+R1 to R2 and 27.94 cm from R2 to R3. Room corners 1, 2 and 3 were each clicked
+in one frame (161, 268 and 437). Corner 4 was clicked in two frames (542 and
+554) and averaged.
+
+| Dimension | App estimate | Tape measure | Absolute error | Percent error |
+| --- | ---: | ---: | ---: | ---: |
+| Short side | 166.8 cm | 165.1 cm | 1.7 cm | 1.03% |
+| Long side | 326.3 cm | 327.7 cm | 1.4 cm | 0.43% |
+| Floor area | 5.440 m² | 5.410 m² (165.1 × 327.7 cm) | 0.030 m² | 0.55% |
+
+The four edges measured 167.8, 325.5, 165.7 and 327.0 cm, and each reported
+side is the mean of its two opposite edges. The corner angles were 90.6°,
+89.0°, 91.5° and 88.9°, so the footprint passed the rectangle check. The area
+is the shoelace area of the four corners. The tape area is the product of the
+two tape-measured sides.
+
+**Accuracy and repeatability are separate checks.** The tape comparison
+measures how accurate the final dimensions are. The cross-frame check measures
+how well independent clicks of the same corner agree. The two estimates of
+room corner 4, from frames 542 and 554, landed 33.3 cm apart on the floor
+plane. The app reports this as 16.7 cm, which is the distance from each
+estimate to their average. Each frame is calibrated from its own four clicks
+on the letter sheet, so this disagreement shows how far a small reference can
+move a corner several meters away. It does not measure the error of the final
+dimensions, which use the averaged corner.
+
+An earlier save of the same video used only the frame 542 click for corner 4
+and gave 170.8 cm × 333.8 cm, 3.4% and 1.9% from the tape values. Adding the
+second view of corner 4 brought both sides within about 1%. Corners 1, 2 and 3
+have a single click each and no cross-frame check, so a larger floor reference
+or a second view of each corner would make the result more repeatable.
+
+Balcony height and volume are not measured. The height result below comes
+from a different space.
+
+
+[Saved measurement](results/part3_final/20261202T034006Z_1f730a5e/measurements.json) ·
+[Annotated frame](results/part3_final/20261202T034006Z_1f730a5e/floor_annotated.png) ·
+[Earlier single-view save](results/part3_final/20261202T033602Z_e6d3a796/measurements.json)
+
+![Balcony footprint drawn back into a measured frame](results/part3_final/20261202T034006Z_1f730a5e/floor_annotated.png)
+
+### Measured result · indoor room height
+
+The height of an indoor room was measured from frame 0 of `IMG_6140.MOV` with
+**Wall height → Marked vertical edge**. Two marks at 100 cm and 200 cm above
+the floor were placed on the edge of a door frame. The four clicks were the
+floor point, the two marks and the ceiling point.
+
+| Quantity | Value |
+| --- | ---: |
+| App estimate | 278.4 cm (2.784 m) |
+| Reference height | about 9 ft (274.3 cm) |
+| Absolute error | 4.1 cm |
+| Percent error | 1.5% |
+| Largest click offset from one straight line | 4.8 px |
+
+The reference is an approximate 9 ft figure, so the 1.5% error is itself
+approximate. Repeating
+the calculation with 3 px of random noise on each click moved the height by
+about ±4 cm (95% range 274.5–282.6 cm). The door frame ends just above the upper mark, so the
+ceiling point was clicked on the wall above it, where the wall-to-ceiling line
+is faint in this frame. That click is the least certain of the four.
+
+This room is not the balcony measured above. The two results are reported
+separately and no volume is computed from them.
+
+[Saved measurement](results/part3_final/20261202T044012Z_1a31f93e/measurements.json) ·
+[Annotated frame](results/part3_final/20261202T044012Z_1a31f93e/wall_annotated.png)
+
+The sections below describe the earlier single-frame, tracking and numeric
+modes, which remain available.
 
 ### Record and measure the references
 
@@ -345,6 +461,7 @@ can reduce accuracy. Check a room of known dimensions before relying on the
 estimates.
 
 Run automated tests with `./venv/bin/python -m unittest discover -v`.
+`test_room_views.py` covers the reference-in-view and marked-edge calculations.
 [Part 3 verification](results/part3_final/verification.md) documents the
-synthetic tests and remaining real-room validation. Part 1 keeps its own
+earlier synthetic tests. The real balcony floor result is reported above. Part 1 keeps its own
 application and calibration.

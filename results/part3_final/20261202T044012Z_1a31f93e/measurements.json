@@ -1,0 +1,35 @@
+{
+  "video_name": "IMG_6140.MOV",
+  "video_sha256": "6c8a3c08ebb6967dba8d27048c389e963082c0599d3c2370f605867da13f5a85",
+  "floor": null,
+  "wall": {
+    "plane": "wall",
+    "method": "cross-ratio on a marked vertical edge",
+    "height_cm": 278.41872253822606,
+    "mark_heights_cm": [
+      100.0,
+      200.0
+    ],
+    "edge_pixels": [
+      [
+        506.0,
+        1722.0
+      ],
+      [
+        524.0,
+        1184.0
+      ],
+      [
+        526.0,
+        683.0
+      ],
+      [
+        538.0,
+        314.0
+      ]
+    ],
+    "off_line_px": 4.813295497167288,
+    "frame": 0
+  },
+  "volume_cm3": null
+}

@@ -399,3 +399,131 @@ def click_pixel(event, token, shape):
     if not (0 <= xy[0] < shape[1] and 0 <= xy[1] < shape[0]):
         return None
     return xy
+
+
+# --- Tracking-free measurement: the floor reference is visible in every view ---
+
+def measure_floor_views(views, width_cm, height_cm):
+    """Combine room corners clicked in several frames that each show the reference.
+
+    ``views`` maps a frame index to ``dict(reference=[4 pixels], corners={1..4: pixel})``.
+    Every view gets its own image-to-floor homography from the same physical
+    rectangle, so all corners land in one centimetre frame and no interframe
+    tracking is needed. The reference corners must be clicked in the same
+    physical order in each view. A corner clicked in two or more views is
+    averaged, and the spread between views is an independent consistency check.
+    """
+    estimates, used = {}, {}
+    for frame, view in sorted(views.items()):
+        if not view["corners"]:
+            continue
+        try:
+            H, coordinates, error = paper_calibration(view["reference"], width_cm, height_cm)
+            labels = sorted(view["corners"])
+            pixels = np.array([view["corners"][label] for label in labels], dtype=np.float64)
+            # Mapping with the reference detects a corner beyond the horizon.
+            mapped = map_points(np.vstack((view["reference"], pixels)), H)[4:]
+        except ValueError as exc:
+            raise ValueError(f"Frame {frame}: {exc}") from exc
+        used[frame] = dict(image_to_plane_cm=H, reference_rms_px=error)
+        for label, point in zip(labels, mapped):
+            estimates.setdefault(int(label), []).append((frame, point))
+    missing = [label for label in (1, 2, 3, 4) if label not in estimates]
+    if missing:
+        raise ValueError("Room corners still needed: " + ", ".join(map(str, missing)) + ".")
+    corners = np.array([np.mean([point for _, point in estimates[label]], axis=0)
+                        for label in (1, 2, 3, 4)])
+    spread = {label: float(max(np.linalg.norm(point - corners[label-1])
+                               for _, point in estimates[label]))
+              for label in (1, 2, 3, 4) if len(estimates[label]) > 1}
+    try:
+        dimensions = floor_dimensions(corners)
+    except ValueError as exc:
+        hint = (" Check that the reference corners were clicked in the same physical order in every view."
+                if len(used) > 1 else "")
+        raise ValueError(f"{exc}{hint}") from exc
+    record = dict(
+        plane="floor", method="reference visible in every view",
+        reference_size_cm=[float(width_cm), float(height_cm)],
+        boundary_coordinates_cm=corners.tolist(),
+        views=[dict(frame=int(frame), reference_pixels=np.asarray(views[frame]["reference"]).tolist(),
+                    reference_rms_px=info["reference_rms_px"],
+                    corner_pixels={str(k): list(map(float, v)) for k, v in sorted(views[frame]["corners"].items())},
+                    corner_coordinates_cm={str(label): point.tolist() for label in sorted(estimates)
+                                           for f, point in estimates[label] if f == frame},
+                    image_to_plane_cm=info["image_to_plane_cm"].tolist())
+               for frame, info in used.items()],
+        cross_view_spread_cm={str(k): v for k, v in spread.items()},
+        **dimensions)
+    return record
+
+
+def annotate_floor_view(frame, record, index):
+    """Draw the combined footprint back into one of the measured views."""
+    view = next(v for v in record["views"] if v["frame"] == index)
+    image = frame.copy()
+    reference = np.rint(view["reference_pixels"]).astype(np.int32)
+    cv2.polylines(image, [reference], True, (50, 215, 255), 2, cv2.LINE_AA)
+    to_image = np.linalg.inv(np.asarray(view["image_to_plane_cm"]))
+    corners = np.asarray(record["boundary_coordinates_cm"])
+    h, w = image.shape[:2]
+    # Sign of the homogeneous depth for floor points that this view can see.
+    visible = (to_image @ [*np.asarray(record["reference_size_cm"]) / 2, 1.])[2]
+    scale = max(h, w) / 1000
+    for a, b, length in zip(corners, np.roll(corners, -1, axis=0), record["edge_lengths_cm"]):
+        # Sample each edge so the part in front of the camera is still drawn
+        # when one end lies behind it.
+        samples = a + np.linspace(0, 1, 60)[:, None] * (b - a)
+        homogeneous = np.column_stack((samples, np.ones(len(samples)))) @ to_image.T
+        front = homogeneous[:, 2] * np.sign(visible) > 1e-6 * abs(visible)
+        pixels = homogeneous[front, :2] / homogeneous[front, 2:]
+        pixels = pixels[(np.abs(pixels) < 20 * max(h, w)).all(axis=1)]
+        if len(pixels) < 2:
+            continue
+        cv2.polylines(image, [np.rint(pixels).astype(np.int32)], False, (255, 220, 60),
+                      max(2, round(3 * scale)), cv2.LINE_AA)
+        inside = pixels[((pixels >= 0) & (pixels < (w, h))).all(axis=1)]
+        if len(inside):
+            middle = np.clip(inside[len(inside)//2], (4, 30), (max(4, w - 260*scale), h - 8)).astype(int)
+            for color, width in (((15, 15, 15), 5), ((255, 245, 230), 2)):
+                cv2.putText(image, f"{length:.1f} cm", tuple(int(v) for v in middle), cv2.FONT_HERSHEY_SIMPLEX,
+                            0.8 * scale, color, max(1, round(width * scale)), cv2.LINE_AA)
+    return image
+
+
+def height_from_marks(pixels, heights_cm):
+    """Ceiling height along one vertical edge from three marks of known height.
+
+    ``pixels`` holds four clicks on the same wall edge: the floor point, two
+    marks at ``heights_cm`` above the floor, and the ceiling point. Collinear
+    points keep their cross-ratio under perspective, so three known heights
+    fix the 1D projective map h = (a s + b) / (c s + 1) from position s along
+    the image line to height, and the fourth click gives the ceiling.
+    """
+    pixels = np.asarray(pixels, dtype=np.float64)
+    known = np.array([0.0, *heights_cm], dtype=np.float64)
+    if pixels.shape != (4, 2) or known.shape != (3,) or not np.isfinite(pixels).all():
+        raise ValueError("Click the floor point, the two marks and the ceiling point on one wall edge.")
+    if not np.isfinite(known).all() or not 0 < known[1] < known[2]:
+        raise ValueError("Mark heights must be positive, with the second mark above the first.")
+    centre = pixels.mean(axis=0)
+    _, _, axes = np.linalg.svd(pixels - centre)
+    s = (pixels - centre) @ axes[0]
+    off_line = float(np.max(np.abs((pixels - centre) @ axes[1])))
+    if s[3] < s[0]:
+        s = -s
+    if not np.all(np.diff(s) > 1.0):
+        raise ValueError("Click the points in order from floor to ceiling, at least a pixel apart.")
+    if off_line > 0.02 * (s[3] - s[0]) + 2:
+        raise ValueError(f"The four clicks are not on one straight edge ({off_line:.1f} px off the line).")
+    # h (c s + 1) = a s + b  ->  a s + b - c s h = h
+    system = np.column_stack((s[:3], np.ones(3), -s[:3] * known))
+    a, b, c = np.linalg.solve(system, known)
+    denominator = c * s + 1
+    if np.any(denominator <= 1e-9):
+        raise ValueError("The ceiling click lies beyond the vanishing point of this edge.")
+    height = float((a * s[3] + b) / denominator[3])
+    if not np.isfinite(height) or height <= known[2]:
+        raise ValueError("The ceiling point must be above the upper mark.")
+    return dict(plane="wall", method="cross-ratio on a marked vertical edge", height_cm=height,
+                mark_heights_cm=known[1:].tolist(), edge_pixels=pixels.tolist(), off_line_px=off_line)
