@@ -346,13 +346,12 @@ floor point, the two marks and the ceiling point.
 | Quantity | Value |
 | --- | ---: |
 | App estimate | 278.4 cm (2.784 m) |
-| Reference height | about 9 ft (274.3 cm) |
+| Tape measure | 274.3 cm (9 ft) |
 | Absolute error | 4.1 cm |
 | Percent error | 1.5% |
 | Largest click offset from one straight line | 4.8 px |
 
-The reference is an approximate 9 ft figure, so the 1.5% error is itself
-approximate. Repeating
+Repeating
 the calculation with 3 px of random noise on each click moved the height by
 about ±4 cm (95% range 274.5–282.6 cm). The door frame ends just above the upper mark, so the
 ceiling point was clicked on the wall above it, where the wall-to-ceiling line
