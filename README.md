@@ -1,5 +1,11 @@
 # CSC 8830 Assignment 7 — Stereo camera calibration
 
+**Live web app (Assignment 7):** https://csc8830-assignment7-iajrbzwphjrpcawixapwam.streamlit.app/
+
+**Course portfolio (all assignments):** https://csc8830-computer-vision-portfolio-7arvgdczrahopgpltw2eom.streamlit.app/
+
+**Report:** [CSC8830_Assignment7_Report.pdf](CSC8830_Assignment7_Report.pdf)
+
 The left camera is a Google Pixel and the right camera is an iPhone. Keep both
 phones fixed on the same rigid platform. Capture the same stationary checkerboard
 pose with both phones for each pair, using consistent camera settings. Vary the
