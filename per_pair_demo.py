@@ -8,6 +8,8 @@ import numpy as np
 from PIL import Image, ImageOps
 import streamlit as st
 
+import example_outputs
+
 import calibrate_stereo as c
 from calibrate_per_pair import OUTPUT, SIDES, mark_endpoints, rectified_points
 from measure_stereo_shapes import SHAPES, measure_shape, physical_error
@@ -49,6 +51,7 @@ if verified:
 metrics_path = OUTPUT / "per_pair_metrics.csv"
 if not metrics_path.is_file():
     st.error("Run calibrate_per_pair.py to generate the experimental models.")
+    example_outputs.part1()
     st.stop()
 with metrics_path.open(newline="", encoding="utf-8") as file:
     rows = {int(row["pair"]): row for row in csv.DictReader(file)}
@@ -293,3 +296,6 @@ with measurement:
                     marked = mark_endpoints(view, rectified_points(points, p, camera))
                     col.image(marked, channels="BGR", caption=f"{SIDES[camera - 1].title()} rectified",
                               width="stretch")
+
+# Saved example outputs stay visible below the live demo.
+example_outputs.part1()

@@ -10,6 +10,7 @@ from uuid import uuid4
 import cv2
 import numpy as np
 import streamlit as st
+import example_outputs
 
 from floor_registration import FAILED, REGISTERED, UNCERTAIN, FloorRegistration
 from room_point_picker import point_picker
@@ -52,6 +53,7 @@ local_video = None
 if upload is None and local_videos:
     local_video = st.selectbox("Project video", local_videos, format_func=lambda path: path.name)
 if upload is None and local_video is None:
+    example_outputs.part3()
     st.stop()
 
 
@@ -699,6 +701,7 @@ try:
                 wall = plane_panel(capture, count, "wall", source_id)
 except (ValueError, cv2.error, OSError) as exc:
     st.error(str(exc))
+    example_outputs.part3()
     st.stop()
 
 floor_record, wall_record = floor[0] if floor else None, wall[0] if wall else None
@@ -721,3 +724,6 @@ if (floor or wall) and st.button("Save measurement results"):
         st.success(f"Saved to results/part3_final/{folder.name}")
     except (OSError, cv2.error) as exc:
         st.error(str(exc))
+
+# Saved example outputs stay visible below the live demo.
+example_outputs.part3()
