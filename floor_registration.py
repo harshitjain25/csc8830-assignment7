@@ -1,4 +1,11 @@
-"""Cached floor homographies, with overlap checks at confirmed keyframes."""
+"""Cached floor homographies, with overlap checks at confirmed keyframes.
+
+Part 3 helper module for the multi-frame tracking mode. It is imported by
+room_measurement_demo.py and is not run on its own. To use it, start the web app:
+
+Run:    ./venv/bin/python -m streamlit run app.py
+Tests:  ./venv/bin/python -m unittest -v test_floor_registration
+"""
 
 from __future__ import annotations
 

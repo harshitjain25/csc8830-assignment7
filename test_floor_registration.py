@@ -1,4 +1,8 @@
-"""Part 3 tests for long chains, keyframe recovery, and cache reuse."""
+"""Part 3 tests for long chains, keyframe recovery, and cache reuse.
+
+Run:    ./venv/bin/python -m unittest -v test_floor_registration
+        ./venv/bin/python -m unittest discover -v   (all tests)
+"""
 
 from pathlib import Path
 import tempfile

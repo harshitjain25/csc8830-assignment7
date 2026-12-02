@@ -1,4 +1,12 @@
-"""Reconstruct the numbered laptop circle from the five new stereo pairs."""
+"""Reconstruct the numbered laptop circle from the five new stereo pairs.
+
+Part 1. Triangulates the numbered rim markers in each circle pair, fits a 3D
+circle and reports the diameter.
+
+Run:    ./venv/bin/python measure_real_circle.py
+Needs:  the photo pairs in circle_capture/left and circle_capture/right.
+Writes: results/part1_real_circle/ (measurements, per-pair images and poses).
+"""
 
 import csv
 import json

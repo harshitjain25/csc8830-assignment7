@@ -1,4 +1,9 @@
-"""Diagnose numbered stereo pairs and compare experimental fits in isolation."""
+"""Diagnose numbered stereo pairs and compare experimental fits in isolation.
+
+Run:    ./venv/bin/python analyze_stereo_subset.py
+Needs:  the photo pairs in calibration/left and calibration/right.
+Writes: results/stereo_diagnostics_new/ (report, per-pair CSV and rectified previews).
+"""
 
 import csv
 from itertools import combinations

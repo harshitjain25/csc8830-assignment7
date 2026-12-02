@@ -1,4 +1,9 @@
-"""Inspect the stereo inputs and saved calibration without fitting new parameters."""
+"""Inspect the stereo inputs and saved calibration without fitting new parameters.
+
+Run:    ./venv/bin/python diagnose_stereo.py
+Needs:  the photo pairs in calibration/ and the saved calibration/stereo_parameters.npz.
+Writes: results/stereo_diagnostic_report.txt and results/stereo_pair_diagnostics.csv.
+"""
 
 import csv
 from itertools import combinations

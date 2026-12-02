@@ -1,4 +1,12 @@
-"""Part 3 geometry and plane tracking for room videos."""
+"""Part 3 geometry and plane tracking for room videos.
+
+Holds the floor homography, the reference-in-view floor measurement, the
+marked-edge height and the tracking functions. It is imported by
+room_measurement_demo.py and is not run on its own. To use it, start the web app:
+
+Run:    ./venv/bin/python -m streamlit run app.py
+Tests:  ./venv/bin/python -m unittest -v test_room_measurement test_room_views
+"""
 
 from contextlib import contextmanager, nullcontext
 from pathlib import Path

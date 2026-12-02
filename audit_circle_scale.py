@@ -1,4 +1,9 @@
-"""Audit saved circle results without replacing calibration or measurements."""
+"""Audit saved circle results without replacing calibration or measurements.
+
+Run:    ./venv/bin/python audit_circle_scale.py
+Needs:  the circle results from measure_real_circle.py (run that first).
+Writes: results/part1_real_circle/scale_audit/.
+"""
 
 import csv
 import json

@@ -1,4 +1,12 @@
-"""Export the inspected real-image measurements without refitting calibration."""
+"""Export the inspected real-image measurements without refitting calibration.
+
+Part 1. Saves the edge, rectangle and polygon examples with their marked images.
+
+Run:    ./venv/bin/python export_part1_examples.py
+        ./venv/bin/python export_part1_examples.py --submission
+Needs:  the per-pair calibration from calibrate_per_pair.py.
+Writes: results/part1_final/, or results/part1_submission/ with --submission.
+"""
 
 import argparse
 import json

@@ -1,4 +1,8 @@
-"""Independent analytic projection tests for the Part 1 measurement pipeline."""
+"""Independent analytic projection tests for the Part 1 measurement pipeline.
+
+Run:    ./venv/bin/python -m unittest -v test_part1_geometry
+        ./venv/bin/python -m unittest discover -v   (all tests)
+"""
 
 import unittest
 

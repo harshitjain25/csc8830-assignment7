@@ -1,4 +1,8 @@
-"""Tests with known synthetic geometry and locally encoded MP4/MOV fixtures."""
+"""Tests with known synthetic geometry and locally encoded MP4/MOV fixtures.
+
+Run:    ./venv/bin/python -m unittest -v test_room_measurement
+        ./venv/bin/python -m unittest discover -v   (all tests)
+"""
 
 from pathlib import Path
 import tempfile

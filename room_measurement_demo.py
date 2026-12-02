@@ -1,4 +1,13 @@
-"""Streamlit interface for physically referenced video room measurements."""
+"""Streamlit interface for physically referenced video room measurements.
+
+Part 3 page of the web app: measure a floor footprint and a room height from
+a phone video by clicking points on its frames.
+
+Run:    ./venv/bin/python -m streamlit run app.py   (opens on this page)
+        ./venv/bin/python -m streamlit run room_measurement_demo.py   (Part 3 only)
+Needs:  a video in videos/, or upload an MP4 or MOV in the app.
+Writes: results/part3_final/<timestamp>/ when you select Save measurement results.
+"""
 
 import base64
 from datetime import datetime, timezone

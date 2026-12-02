@@ -1,4 +1,12 @@
-"""Part 1 shape measurements from matched pixels in a calibrated photo pair."""
+"""Part 1 shape measurements from matched pixels in a calibrated photo pair.
+
+Computes edge length, rectangle width and height, circle diameter and polygon
+edge lengths from triangulated points. It is imported by per_pair_demo.py and
+is not run on its own. To use it, start the web app and open Part 1:
+
+Run:    ./venv/bin/python -m streamlit run app.py
+Tests:  ./venv/bin/python -m unittest -v test_part1_geometry
+"""
 
 import numpy as np
 

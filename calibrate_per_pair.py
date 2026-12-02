@@ -1,4 +1,14 @@
-"""Experimental photo-specific stereo. All lengths use the assumed board scale."""
+"""Experimental photo-specific stereo. All lengths use the assumed board scale.
+
+Part 1. Estimates a separate stereo pose for every photo pair from the
+checkerboard visible in that pair, then saves the rectification used by the app.
+
+Run:    ./venv/bin/python calibrate_per_pair.py
+        ./venv/bin/python calibrate_per_pair.py --measurement points.json
+        (--measurement is an optional JSON of hand-picked matching points)
+Needs:  the photo pairs in calibration/left and calibration/right.
+Writes: results/corrected_checkerboard/ (pair_XX_experimental.npz, metrics CSV, report).
+"""
 
 import argparse
 import csv

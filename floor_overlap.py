@@ -1,4 +1,10 @@
-"""Spatial support and independently checked floor-only keyframe matching."""
+"""Spatial support and independently checked floor-only keyframe matching.
+
+Part 3 helper module for the multi-frame tracking mode. It is imported by
+floor_registration.py and is not run on its own. To use it, start the web app:
+
+Run:    ./venv/bin/python -m streamlit run app.py
+"""
 
 import cv2
 import numpy as np

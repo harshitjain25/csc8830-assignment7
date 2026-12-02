@@ -1,4 +1,14 @@
-"""Calibrate the Pixel and iPhone stereo rig from matching checkerboard pairs."""
+"""Calibrate the Pixel and iPhone stereo rig from matching checkerboard pairs.
+
+Part 1. Fits one stereo calibration over all pairs. On my photos this exits
+with status 1 because the fit fails its checks (the phones moved between shots),
+but it still writes the metrics and corner images.
+
+Run:    ./venv/bin/python calibrate_stereo.py
+        ./venv/bin/python calibrate_stereo.py --square-size 38.1 --output-dir results/corrected_checkerboard/global_38_1_reference
+Needs:  the photo pairs in calibration/left and calibration/right.
+Writes: results/corrected_checkerboard/global/ unless --output-dir is given.
+"""
 
 import argparse
 import json

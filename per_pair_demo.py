@@ -1,4 +1,12 @@
-"""Streamlit demo for the ten existing, independently calibrated stereo pairs."""
+"""Streamlit demo for the ten existing, independently calibrated stereo pairs.
+
+Part 1 page of the web app: pick a photo pair, enter matching points and get
+the depth and size of an edge, rectangle, circle or polygon.
+
+Run:    ./venv/bin/python -m streamlit run app.py   (then choose Part 1 in the sidebar)
+        ./venv/bin/python -m streamlit run per_pair_demo.py   (Part 1 only)
+Needs:  the saved calibration in results/corrected_checkerboard/.
+"""
 
 import csv
 import json

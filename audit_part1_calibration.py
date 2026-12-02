@@ -1,4 +1,9 @@
-"""Audit reusable stereo geometry with genuinely held-out photo pairs."""
+"""Audit reusable stereo geometry with genuinely held-out photo pairs.
+
+Run:    ./venv/bin/python audit_part1_calibration.py
+Needs:  the photo pairs in calibration/left and calibration/right.
+Writes: held-out calibration metrics to results/part1_submission/.
+"""
 
 import csv
 import json

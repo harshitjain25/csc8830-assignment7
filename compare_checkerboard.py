@@ -1,4 +1,9 @@
-"""Compare archived 38.1 mm results with the refit at 33.7 mm."""
+"""Compare archived 38.1 mm results with the refit at 33.7 mm.
+
+Run:    ./venv/bin/python compare_checkerboard.py
+Needs:  both calibrate_stereo.py runs and calibrate_per_pair.py to have been run.
+Writes: results/corrected_checkerboard/scale_comparison.md.
+"""
 
 import csv
 import json
